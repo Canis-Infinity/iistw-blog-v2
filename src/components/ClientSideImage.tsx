@@ -6,7 +6,7 @@ import React from 'react';
 import Image, { ImageProps } from 'next/image';
 
 interface ClientSideImageProps extends ImageProps {
-  alt: string; // Make alt prop required
+  alt: string;
 }
 
 const ClientSideImage: React.FC<ClientSideImageProps> = (props) => {
@@ -20,7 +20,7 @@ const ClientSideImage: React.FC<ClientSideImageProps> = (props) => {
         if (onError) {
           onError(e);
         } else {
-          e.currentTarget.src = '/images/placeholder.jpg';
+          e.currentTarget.src = '/image.png';
           console.error('Failed to load image:', props.src);
         }
       }}

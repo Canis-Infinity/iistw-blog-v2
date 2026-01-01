@@ -3,23 +3,25 @@
 import './globals.css';
 import { Inter, Noto_Sans_TC, Fira_Code } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
+import NextTopLoader from 'nextjs-toploader';
+import ClientLayout from './client-layout';
 
 const notoSansTC = Noto_Sans_TC({
   subsets: ['latin'],
-  weight: ['100','400','700'],
+  weight: ['100', '400', '700'],
   variable: '--font-noto-sans-tc',
 });
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['100','400','700'],
+  weight: ['100', '400', '700'],
   variable: '--font-inter',
 });
 
 const firaCode = Fira_Code({
-  subsets: ["latin"],
-  weight: ['300','500','700'],
-  variable: "--font-fira-code",
+  subsets: ['latin'],
+  weight: ['300', '500', '700'],
+  variable: '--font-fira-code',
 });
 
 export const viewport: Viewport = {
@@ -27,7 +29,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   maximumScale: 1,
-}
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://blog.iistw.com'),
@@ -100,9 +102,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-Hant-TW" className="scroll-smooth scroll-pt-12">
-      <body className={`${inter.variable} ${notoSansTC.variable} ${firaCode.variable} bg-gray-50`}>
-        {children}
+    <html
+      lang="zh-Hant-TW"
+      className="scroll-smooth scroll-pt-12"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body
+        className={`${inter.variable} ${notoSansTC.variable} ${firaCode.variable} bg-gray-50`}
+      >
+        <ClientLayout>
+          <NextTopLoader />
+          {children}
+        </ClientLayout>
       </body>
     </html>
   );

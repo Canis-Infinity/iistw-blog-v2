@@ -89,19 +89,19 @@ export default async function BlogPostPage({
   } catch (error) {
     console.error('Error in BlogPostPage (getBlogPosts):', error);
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <h1 className="text-2xl font-bold mb-4">Error Loading Blog Post</h1>
+      <div className="container px-4 py-8 mx-auto text-center">
+        <h1 className="mb-4 text-2xl font-bold">Error Loading Blog Post</h1>
         <p>
           We&apos;re sorry, but an error occurred while trying to load this blog
           post.
         </p>
-        <p className="text-sm text-gray-600 mt-2">
+        <p className="mt-2 text-sm text-gray-600">
           Error details:{' '}
           {error instanceof Error ? error.message : String(error)}
         </p>
         <Link
           href="/blog"
-          className="text-blue-500 hover:underline mt-4 inline-block"
+          className="inline-block mt-4 text-blue-500 hover:underline"
         >
           Return to Blog
         </Link>

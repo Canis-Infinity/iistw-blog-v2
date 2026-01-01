@@ -16,21 +16,21 @@ const Subscribe: React.FC = () => {
   };
 
   return (
-    <div className="mt-12 bg-indigo-100 p-8 rounded-lg">
-      <h2 className="text-2xl font-bold mb-4">Subscribe to Our Newsletter</h2>
+    <div className="p-8 mt-12 bg-indigo-100 rounded-lg">
+      <h2 className="mb-4 text-2xl font-bold">Subscribe to Our Newsletter</h2>
       <p className="mb-4">Stay up to date with our latest posts and updates!</p>
-      <form onSubmit={handleSubmit} className="flex flex-col md:flex-row gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 md:flex-row">
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
-          className="grow px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="px-4 py-2 rounded-lg grow focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <button
           type="submit"
-          className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+          className="px-6 py-2 text-white transition-colors bg-indigo-600 rounded-lg hover:bg-indigo-700"
         >
           Subscribe
         </button>

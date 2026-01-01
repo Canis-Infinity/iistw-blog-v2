@@ -56,13 +56,13 @@ export default function SocialShare({ title }: SocialShareProps) {
   );
 
   return (
-    <div className="flex space-x-4 mt-8">
+    <div className="flex mt-8 space-x-4">
       {platforms.map(({ name, icon: Icon, getShareUrl }) => (
         <button
           key={name}
           type="button"
           onClick={() => onShare(getShareUrl)}
-          className="text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
+          className="text-gray-600 transition-colors cursor-pointer hover:text-gray-900"
           aria-label={`Share to ${name}`}
         >
           <Icon size={24} />

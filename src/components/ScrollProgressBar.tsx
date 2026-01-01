@@ -23,7 +23,7 @@ const ScrollProgressBar: React.FC = () => {
 
   return (
     <div
-      className="h-1 bg-blue-600 transition-all duration-300 fixed top-0 left-0 z-50"
+      className="fixed top-0 left-0 z-50 h-1 transition-all duration-300 bg-blue-600"
       style={{ width: `${scrollProgress}%` }}
     ></div>
   );

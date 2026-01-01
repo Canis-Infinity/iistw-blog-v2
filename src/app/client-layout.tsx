@@ -2,12 +2,20 @@
 
 'use client';
 
-import Providers from './providers';
+import Providers from '@/provider/providers';
+import Header from '@/components/Header';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <Providers>{children}</Providers>;
+  return (
+    <Providers>
+      <Header />
+      {children}
+      <ScrollToTopButton />
+    </Providers>
+  );
 }

@@ -21,15 +21,15 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
   return (
     <ErrorBoundary
       fallback={
-        <div className="container mx-auto px-4 py-8 text-center">
-          <h1 className="text-2xl font-bold mb-4">Error Rendering Blog Post</h1>
+        <div className="container px-4 py-8 mx-auto text-center">
+          <h1 className="mb-4 text-2xl font-bold">Error Rendering Blog Post</h1>
           <p>
             We&apos;re sorry, but an error occurred while trying to render this
             blog post.
           </p>
           <Link
             href="/blog"
-            className="text-blue-500 hover:underline mt-4 inline-block"
+            className="inline-block mt-4 text-blue-500 hover:underline"
           >
             Return to Blog
           </Link>

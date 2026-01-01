@@ -17,7 +17,7 @@ export default async function BlogPage() {
   } catch (error) {
     console.error('Error in BlogPage (getBlogPosts):', error);
     return (
-      <div className="text-center py-10">
+      <div className="py-10 text-center">
         An error occurred while loading the blog page. Please try again later.
       </div>
     );

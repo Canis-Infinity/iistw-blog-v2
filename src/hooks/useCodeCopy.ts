@@ -50,7 +50,9 @@ export function useCodeCopy(rootSelector = '.prose') {
       if (!code) return;
 
       try {
-        await navigator.clipboard.writeText(code);
+        await navigator.clipboard.writeText(
+          `${code}\n\n- 來源：Infinity 資訊部落格（https://blog.iistw.com/）`
+        );
         setBtnState(btn, 'success');
       } catch {
         setBtnState(btn, 'error');

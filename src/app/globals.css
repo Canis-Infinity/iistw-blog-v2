@@ -1,10 +1,12 @@
+/* src\app\globals.css */
+
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @reference 'tailwindcss';
 
 /* =========================================================
-  Base variables
-  ========================================================= */
+  Tokens / Variables
+========================================================= */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -12,14 +14,17 @@
     --primary: 221.2 83.2% 53.3%;
     --primary-foreground: 210 40% 98%;
 
+    /* Code */
     --code-font: 0.8em;
     --code-pad: 1rem;
-    --code-gutter: 4.5rem;
     --code-head-h: 3.5rem;
     --code-head-bg: rgba(255, 255, 255, 0.04);
-    --code-border: rgba(255, 255, 255, 0.08);
+    --code-border: rgba(255, 255, 255, 0.09);
     --code-line-number-width: 2.25rem;
-    --code-line-number-color: white;
+    --code-line-number-color: #fff;
+
+    /* Layout */
+    --prose-max: 75ch;
   }
 
   .dark {
@@ -30,9 +35,15 @@
   }
 }
 
+/* =========================================================
+  Base font
+========================================================= */
 body {
-  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui,
-    sans-serif;
+  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui, sans-serif;
+}
+
+figcaption {
+  text-align: center;
 }
 
 code,
@@ -41,21 +52,28 @@ pre {
 }
 
 /* =========================================================
-  Code block base (details / summary)
-  ========================================================= */
+  Code block (details/summary)
+  HTML 結構假設：
+  <details class="code-collapse code-wrap not-prose">
+    <summary class="code-head">...<span class="collapse-icon">...</span></summary>
+    <div class="code-actions"><button class="copy-btn" /></div>
+    <figure> <pre><code>...</code></pre> </figure>
+  </details>
+========================================================= */
 
 details.code-collapse.code-wrap.not-prose {
-  font-size: var(--code-font);
-  border-radius: 0.75rem;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  font-size: var(--code-font);
 }
 
-details.code-collapse.code-wrap.not-prose > summary.code-head {
+/* ----- summary header ----- */
+details.code-collapse.code-wrap.not-prose>summary.code-head {
   position: relative !important;
-
   width: 100%;
   height: var(--code-head-h);
+
   display: flex !important;
   align-items: center;
   justify-content: space-between;
@@ -70,36 +88,36 @@ details.code-collapse.code-wrap.not-prose > summary.code-head {
   list-style: none;
 }
 
-details.code-collapse > summary::-webkit-details-marker {
+details.code-collapse>summary::-webkit-details-marker {
   display: none;
 }
 
-details.code-collapse > summary::marker {
+details.code-collapse>summary::marker {
   content: '';
 }
 
-/* =========================================================
-  Code header
-  ========================================================= */
-
+/* ----- title ----- */
 .code-title {
-  font-size: 1rem;
-  color: rgba(209, 213, 219, 0.9);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 70%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 70%;
-  display: flex;
+  font-size: 1rem;
+  color: rgba(209, 213, 219, 0.9);
 }
 
 .code-title::before {
   content: '';
-  min-width: 1rem;
-  min-height: 1rem;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
-  margin-right: 0.25rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgba(255,255,255,1)'%3E%3Cpath d='M10.9999 12L3.92886 19.0711L2.51465 17.6569L8.1715 12L2.51465 6.34317L3.92886 4.92896L10.9999 12ZM10.9999 19H20.9999V21H10.9999V19Z'%3E%3C/path%3E%3C/svg%3E");
 }
 
@@ -107,14 +125,12 @@ details.code-collapse > summary::marker {
   content: '程式碼片段';
 }
 
-/* =========================================================
-  Code actions (copy only)
-  ========================================================= */
-
-details.code-collapse.code-wrap.not-prose > .code-actions {
+/* ----- actions (copy button area) ----- */
+details.code-collapse.code-wrap.not-prose>.code-actions {
   position: absolute;
   top: 0;
   right: 1.75rem;
+  z-index: 2;
 
   height: var(--code-head-h);
   display: inline-flex;
@@ -122,30 +138,34 @@ details.code-collapse.code-wrap.not-prose > .code-actions {
   gap: 0.25rem;
 
   padding: 0 0.75rem;
-  border-bottom: 1px solid var(--code-border);
 
-  z-index: 2;
+  /* 視覺上和 header 同一條 */
+  border-bottom: 1px solid var(--code-border);
 }
 
+/* 若未來 .code-actions 也會出現在其他地方，保留 base */
 .code-actions {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-details.code-collapse:not([open]) > .code-actions {
-  display: inline-flex;
-}
+/* 你原本這條其實多餘：預設就是 inline-flex
+details.code-collapse:not([open]) > .code-actions { display: inline-flex; }
+*/
 
+/* ----- copy button ----- */
 .copy-btn {
   font-size: 0.8rem;
+  line-height: 1;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
+
   background: rgba(55, 65, 81, 0.25);
   color: rgba(229, 231, 235, 1);
+
   cursor: pointer;
   transition: background 0.1s linear;
-  line-height: 1;
 }
 
 .copy-btn:hover {
@@ -157,11 +177,8 @@ details.code-collapse:not([open]) > .code-actions {
   cursor: default;
 }
 
-/* =========================================================
-  Code content
-  ========================================================= */
-
-details.code-collapse > figure {
+/* ----- content ----- */
+details.code-collapse>figure {
   margin: 0;
   padding-top: 0;
 }
@@ -173,14 +190,17 @@ details.code-collapse pre {
   line-height: 1.6;
 }
 
+/* highlight line */
 [data-highlighted-line] {
   display: block;
   background: rgba(255, 255, 255, 0.06);
   border-left: 3px solid rgba(255, 255, 255, 0.35);
+
   padding-left: 0.75rem;
   margin-left: -0.75rem;
 }
 
+/* line numbers */
 [data-line] {
   display: block;
 }
@@ -189,27 +209,31 @@ code[data-line-numbers] {
   counter-reset: line;
 }
 
-code[data-line-numbers] > [data-line]::before {
+code[data-line-numbers]>[data-line]::before {
   counter-increment: line;
   content: counter(line);
+
   display: inline-block;
   min-width: var(--code-line-number-width);
-  margin-right: 1rem;
   text-align: right;
-  opacity: 0.4;
+
   user-select: none;
+  opacity: 0.4;
   color: var(--code-line-number-color);
+
+  padding-right: 1rem;
+  margin-right: 1rem;
+  border-right: 2px solid var(--code-border);
 }
 
-code[data-line-numbers] > [data-line]:not([data-highlighted-line])::before {
+/* 你原本的 translateX(3px) 很像在「硬推」對齊，
+   先保留但寫清楚用途：微調視覺對齊 */
+code[data-line-numbers]>[data-line]:not([data-highlighted-line])::before {
   transform: translateX(3px);
 }
 
-/* =========================================================
-  Collapse icon (純顯示)
-  ========================================================= */
-
-details.code-collapse > summary .collapse-icon {
+/* ----- collapse icon (display only) ----- */
+details.code-collapse>summary .collapse-icon {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
@@ -227,13 +251,11 @@ details.code-collapse[open] .collapse-icon svg {
 
 /* =========================================================
   Typography (prose)
-  ========================================================= */
-
+========================================================= */
 .prose {
-  max-width: 75ch;
+  max-width: var(--prose-max);
   @apply mx-auto;
-  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui,
-    sans-serif;
+  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui, sans-serif;
 }
 
 .prose img {
@@ -255,4 +277,8 @@ details.code-collapse[open] .collapse-icon svg {
 .prose h1 {
   line-height: 1.25;
   font-weight: 800;
+}
+
+.prose img.zoomable {
+  cursor: zoom-in;
 }
