@@ -9,7 +9,7 @@ const Comment = () => {
   const { theme } = useTheme();
 
   return (
-    <div id="comment" className="max-w-4xl py-6 mx-auto">
+    <div id="comment" className="max-w-4xl px-4 py-6 mx-auto">
       <Giscus
         repo={giscusConfigs.repo}
         repoId={giscusConfigs.repoId}
@@ -19,8 +19,7 @@ const Comment = () => {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="top"
-        theme={theme === 'dark' ? 'transparent_dark' : 'light'}
-        // theme={theme}
+        theme={theme === 'dark' ? 'dark' : 'light'}
         loading="lazy"
       />
     </div>

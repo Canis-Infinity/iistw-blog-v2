@@ -9,9 +9,7 @@ const Subscribe: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle subscription logic here
     console.log('Subscribing email:', email);
-    // Reset form
     setEmail('');
   };
 

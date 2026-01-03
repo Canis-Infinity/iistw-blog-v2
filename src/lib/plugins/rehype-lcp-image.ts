@@ -1,4 +1,4 @@
-// src\lib\rehype-lcp-image.ts
+// src\lib\plugins\rehype-lcp-image.ts
 
 import { visit } from 'unist-util-visit';
 import type { Root, Element } from 'hast';
@@ -14,7 +14,7 @@ export const rehypeLcpImage: Plugin<[], Root> = () => {
 
       node.properties = node.properties ?? {};
       node.properties.loading = 'eager';
-      node.properties.fetchPriority = 'high'; // 會輸出成 fetchpriority="high"
+      node.properties.fetchPriority = 'high';
 
       done = true;
     });

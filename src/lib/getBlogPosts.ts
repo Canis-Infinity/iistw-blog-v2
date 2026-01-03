@@ -1,8 +1,9 @@
 // src\lib\getBlogPosts.ts
 
 import matter from 'gray-matter';
-import { markdownToHtml } from './markdown';
+import { markdownToHtmlWithHeadings } from './markdown';
 import readingTime from 'reading-time';
+import type { HeadingItem } from '@/configs/markdownConfig';
 
 export interface BlogPostProps {
   slug: string;
@@ -10,6 +11,7 @@ export interface BlogPostProps {
   date: string;
   content: string;
   htmlContent: string;
+  headings: HeadingItem[];
   excerpt: string;
   category: string;
   tags: string[];
@@ -29,44 +31,6 @@ export type GitHubContentItem = {
 const GITHUB_REPO = process.env.GITHUB_REPO || 'Canis-Infinity/blog-posts';
 const GITHUB_API = `https://api.github.com/repos/${GITHUB_REPO}/contents`;
 const GITHUB_RAW = `https://raw.githubusercontent.com/${GITHUB_REPO}/main`;
-
-const testMD = `
-# Introducing Our New Next.js Blogging System with Tailwind CSS
-
-## A Sleek and Efficient Way to Share Your Thoughts
-
-Hello, fellow developers and tech enthusiasts! Today, I'm excited to introduce our brand new blogging system built with Next.js and styled with Tailwind CSS. This powerful combination allows for a fast, responsive, and visually appealing blog that's easy to maintain and expand.
-
-### Key Features
-
-1. **GitHub-Powered Content**: All our blog posts are stored as Markdown files in a public GitHub repository. This means version control and collaboration are built right in!
-
-2. **Rich Markdown Support**: We support GitHub Flavored Markdown, allowing for a wide range of formatting options. Let's test some of them:
-
-   - *Italic* and **bold** text
-   - [Links to external sites](https://nextjs.org)
-\`\`\`javascript title="test.js" {3-6,15}
-async function initPage() {
-  // Theme
-  const prefersTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  const currentTheme = localStorage.getItem('iistw-resume-theme') || prefersTheme;
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  themeBtn.removeAttribute('disabled');
-
-  await fetchCollections();
-
-  wrapper.classList.add('hidden');
-
-  // Language
-  const currentLang = localStorage.getItem('iistw-resume-lang') || 'zh-Hant-TW';
-  document.documentElement.setAttribute('lang', currentLang);
-  changeLang(currentLang);
-
-  wrapper.classList.remove('hidden');
-}
-\`\`\`
-`.trim();
-
 
 export async function getBlogPosts(): Promise<BlogPostProps[]> {
   console.log('Fetching blog posts from GitHub...');
@@ -123,16 +87,19 @@ export async function getBlogPosts(): Promise<BlogPostProps[]> {
             data.date = data.date || new Date().toISOString();
           }
 
-          // console.log(testMD);
-          // const htmlContent = await markdownToHtml(testMD);
-          const htmlContent = await markdownToHtml(markdown);
+          /**
+           * ✅ 同時產生 HTML + headings（側邊 TOC 用）
+           * - 舊的 markdownToHtml 仍保留（別的地方如果還用得到）
+           */
+          const { html, headings } = await markdownToHtmlWithHeadings(markdown);
 
           const post: BlogPostProps = {
             slug: file.name.replace('.md', ''),
             title: data.title,
             date: new Date(data.date).toISOString(),
             content: markdown,
-            htmlContent,
+            htmlContent: html,
+            headings,
             excerpt: data.excerpt || '',
             category: data.category || 'Uncategorized',
             tags: data.tags || [],
@@ -140,7 +107,7 @@ export async function getBlogPosts(): Promise<BlogPostProps[]> {
             author: data.author || 'Anonymous',
             authorImage: data.authorImage || '/images/default-avatar.jpg',
             authorBio: data.authorBio || '',
-            readingTime: readingTime(markdown).text,
+            readingTime: `約 ${Math.ceil(readingTime(markdown).minutes)} 分鐘`,
           };
 
           return post;
@@ -154,6 +121,7 @@ export async function getBlogPosts(): Promise<BlogPostProps[]> {
     const validPosts = posts.filter(
       (post): post is BlogPostProps => post !== null
     );
+
     const sortedPosts = validPosts.sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );

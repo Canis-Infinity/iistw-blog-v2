@@ -23,6 +23,5 @@ export default async function BlogPage() {
     );
   }
 
-  // ✅ JSX 不在 try/catch 裡，ESLint 不會再靠北
   return <BlogPageClient posts={posts} />;
 }

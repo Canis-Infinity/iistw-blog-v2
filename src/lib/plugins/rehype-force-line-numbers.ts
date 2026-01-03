@@ -1,4 +1,4 @@
-// src\lib\rehype-force-line-numbers.ts
+// src\lib\plugins\rehype-force-line-numbers.ts
 
 import { visit } from 'unist-util-visit';
 import type { Plugin } from 'unified';
@@ -35,7 +35,6 @@ export const rehypeForceLineNumbers: Plugin<[], Root> = () => {
       node.properties = node.properties ?? {};
       const props = node.properties as AnyProps;
 
-      // 已經有就不動
       if (props['data-line-numbers'] != null) return;
 
       const lineCount = node.children.filter(

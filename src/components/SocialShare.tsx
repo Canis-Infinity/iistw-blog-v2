@@ -25,7 +25,7 @@ const platforms: Platform[] = [
     name: 'twitter',
     icon: RiTwitterXFill,
     getShareUrl: (url, t) =>
-      `https://twitter.com/share?url=${encodeURIComponent(
+      `https://x.com/share?url=${encodeURIComponent(
         url
       )}&text=${encodeURIComponent(t)}`,
   },
@@ -48,7 +48,7 @@ const platforms: Platform[] = [
 export default function SocialShare({ title }: SocialShareProps) {
   const onShare = useCallback(
     (getShareUrl: Platform['getShareUrl']) => {
-      const url = window.location.href; // 只在點擊時讀
+      const url = window.location.href;
       const shareUrl = getShareUrl(url, title);
       window.open(shareUrl, '_blank', 'noopener,noreferrer');
     },
@@ -56,7 +56,7 @@ export default function SocialShare({ title }: SocialShareProps) {
   );
 
   return (
-    <div className="flex mt-8 space-x-4">
+    <div className="flex mt-12 space-x-4">
       {platforms.map(({ name, icon: Icon, getShareUrl }) => (
         <button
           key={name}

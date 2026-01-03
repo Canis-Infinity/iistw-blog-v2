@@ -81,7 +81,6 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
 
-  // ✅ try/catch 只包「抓資料」，不要把 JSX 放裡面
   let posts: BlogPostProps[];
 
   try {
@@ -114,6 +113,5 @@ export default async function BlogPostPage({
 
   const relatedPosts = getRelatedPosts(post, posts);
 
-  // ✅ ErrorBoundary 在 Client Component 裡處理 render error
   return <BlogPostPageClient post={post} relatedPosts={relatedPosts} />;
 }

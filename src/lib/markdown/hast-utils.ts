@@ -1,3 +1,5 @@
+// src\lib\markdown\hast-utils.ts
+
 import type {
   Element,
   Parent,
@@ -47,7 +49,7 @@ export const findChildElement = (
 export const getNodeText = (node: HastElement): string =>
   extractText(node).trim();
 
-// ---------- style helpers ----------
+// ---------- 樣式輔助工具 ----------
 export const getStyle = (props: Properties | undefined): string => {
   const v = props?.style;
   return typeof v === 'string' ? v : '';
@@ -73,7 +75,7 @@ export const removeCssDecl = (style: string, key: string): string => {
     .join('; ');
 };
 
-// ---------- class helpers ----------
+// ---------- class 輔助工具 ----------
 export const getClassList = (props: Properties | undefined): string[] => {
   const cn = props?.className;
   if (typeof cn === 'string') return cn.split(' ').filter(Boolean);

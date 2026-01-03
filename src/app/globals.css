@@ -1,45 +1,124 @@
 /* src\app\globals.css */
 
+@config '../../tailwind.config.ts';
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
+/* @plugin '@tailwindcss/typography'; */
 @reference 'tailwindcss';
 
-/* =========================================================
-  Tokens / Variables
-========================================================= */
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
 
-    /* Code */
-    --code-font: 0.8em;
-    --code-pad: 1rem;
-    --code-head-h: 3.5rem;
-    --code-head-bg: rgba(255, 255, 255, 0.04);
-    --code-border: rgba(255, 255, 255, 0.09);
-    --code-line-number-width: 2.25rem;
-    --code-line-number-color: #fff;
-
-    /* Layout */
-    --prose-max: 75ch;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-  }
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
 }
 
 /* =========================================================
-  Base font
+  設計變數（Tokens / Variables）
+========================================================= */
+@layer base {
+
+  /* 共用 */
+  :root {
+    --code-font: 0.88em;
+    --code-pad: 1rem;
+    --code-head-h: 3.25rem;
+    --code-head-bg: rgba(255, 255, 255, 0.04);
+    --code-head-font: rgba(209, 213, 219, 0.9);
+    --code-body-bg: rgba(255, 255, 255, 0.02);
+    --code-border: rgba(255, 255, 255, 0.09);
+    --code-line-number-color: rgba(229, 231, 235, 0.95);
+
+    --code-highlight-bg: rgba(255, 255, 255, 0.06);
+    --code-highlight-border: rgba(255, 255, 255, 0.35);
+
+    --code-line-number-width: 3rem;
+    --prose-max: 75ch;
+
+    --btn-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --stt-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 淺色主題 */
+  :where(.light, [data-theme='light']) {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 26%;
+
+    --border: 0 0% 95%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --primary: 209 75% 34%;
+    --primary-foreground: 210 40% 98%;
+    --code: 209 75% 34%;
+    --link: 209 75% 34%;
+    --link-hover: 209 75% 25%;
+
+    --btn-bg: 0 0% 100%;
+    --btn-fg: 222.2 84% 4.9%;
+    --btn-bg-hover: 0 0% 85%;
+    --stt-bg: 0 0% 100%;
+    --stt-fg: 222.2 84% 4.9%;
+    --stt-bg-hover: 0 0% 85%;
+  }
+
+  /* 深色主題 */
+  :where(.dark, [data-theme='dark']) {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 65%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 55%;
+
+    --border: 0 0% 15%;
+    --ring: 217.2 91.2% 59.8%;
+
+    --primary: 209 75% 34%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --code: 209 75% 34%;
+    --link: 209 75% 34%;
+    --link-hover: 209 75% 45%;
+
+    --btn-bg: 0 0% 8%;
+    --btn-fg: 0 0% 65%;
+    --btn-bg-hover: 0 0% 15%;
+    --stt-bg: 0 0% 8%;
+    --stt-fg: 0 0% 65%;
+    --stt-bg-hover: 0 0% 15%;
+  }
+}
+
+/* ✅ 讓「主題容器」自己負責底色/字色（並存時很重要） */
+.theme-surface {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* =========================================================
+  基礎字型設定
 ========================================================= */
 body {
-  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui, sans-serif;
+  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui,
+    sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+button {
+  cursor: pointer;
 }
 
 figcaption {
@@ -51,13 +130,24 @@ pre {
   font-family: var(--font-fira-code), ui-monospace, monospace;
 }
 
+:not(pre)>code::before,
+:not(pre)>code::after {
+  content: '`';
+}
+
 /* =========================================================
-  Code block (details/summary)
-  HTML 結構假設：
+  程式碼區塊（details / summary）
+  預期 HTML 結構：
   <details class="code-collapse code-wrap not-prose">
-    <summary class="code-head">...<span class="collapse-icon">...</span></summary>
-    <div class="code-actions"><button class="copy-btn" /></div>
-    <figure> <pre><code>...</code></pre> </figure>
+    <summary class="code-head">
+      ... <span class="collapse-icon">...</span>
+    </summary>
+    <div class="code-actions">
+      <button class="copy-btn" />
+    </div>
+    <figure>
+      <pre><code>...</code></pre>
+    </figure>
   </details>
 ========================================================= */
 
@@ -66,9 +156,12 @@ details.code-collapse.code-wrap.not-prose {
   overflow: hidden;
   border-radius: 0.75rem;
   font-size: var(--code-font);
+
+  border: 1px solid var(--code-border);
+  background: var(--code-body-bg);
 }
 
-/* ----- summary header ----- */
+/* ----- summary 標頭 ----- */
 details.code-collapse.code-wrap.not-prose>summary.code-head {
   position: relative !important;
   width: 100%;
@@ -83,11 +176,12 @@ details.code-collapse.code-wrap.not-prose>summary.code-head {
   background: var(--code-head-bg);
   border-bottom: 1px solid var(--code-border);
 
-  color: rgba(209, 213, 219, 0.95);
+  color: var(--code-head-font);
   cursor: pointer;
   list-style: none;
 }
 
+/* 移除 details 預設箭頭 */
 details.code-collapse>summary::-webkit-details-marker {
   display: none;
 }
@@ -96,20 +190,24 @@ details.code-collapse>summary::marker {
   content: '';
 }
 
-/* ----- title ----- */
+/* ----- 標題區 ----- */
 .code-title {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
+
   max-width: 70%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
   font-size: 1rem;
-  color: rgba(209, 213, 219, 0.9);
+  opacity: 0.9;
 }
 
+/* 標題前的 code icon（用白色 icon 也行，但在 light 會太突兀）
+   這裡用 currentColor 版 SVG：跟著文字顏色走 */
 .code-title::before {
   content: '';
   width: 1rem;
@@ -118,14 +216,136 @@ details.code-collapse>summary::marker {
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgba(255,255,255,1)'%3E%3Cpath d='M10.9999 12L3.92886 19.0711L2.51465 17.6569L8.1715 12L2.51465 6.34317L3.92886 4.92896L10.9999 12ZM10.9999 19H20.9999V21H10.9999V19Z'%3E%3C/path%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M10.9999 12L3.92886 19.0711L2.51465 17.6569L8.1715 12L2.51465 6.34317L3.92886 4.92896L10.9999 12ZM10.9999 19H20.9999V21H10.9999V19Z'/%3E%3C/svg%3E");
 }
 
+/* 沒有標題時的預設文字 */
 .code-title:empty::after {
   content: '程式碼片段';
 }
 
-/* ----- actions (copy button area) ----- */
+.code-title[data-lang='html']:empty::after {
+  content: 'HTML 程式碼片段';
+}
+
+.code-title[data-lang='css']:empty::after {
+  content: 'CSS 程式碼片段';
+}
+
+.code-title[data-lang='js']:empty::after,
+.code-title[data-lang='javascript']:empty::after {
+  content: 'JavaScript 程式碼片段';
+}
+
+.code-title[data-lang='ts']:empty::after,
+.code-title[data-lang='typescript']:empty::after {
+  content: 'TypeScript 程式碼片段';
+}
+
+.code-title[data-lang='jsx']:empty::after {
+  content: 'JSX 程式碼片段';
+}
+
+.code-title[data-lang='tsx']:empty::after {
+  content: 'TSX 程式碼片段';
+}
+
+.code-title[data-lang='json']:empty::after {
+  content: 'JSON 程式碼片段';
+}
+
+.code-title[data-lang='md']:empty::after,
+.code-title[data-lang='markdown']:empty::after {
+  content: 'Markdown 程式碼片段';
+}
+
+.code-title[data-lang='xml']:empty::after {
+  content: 'XML 程式碼片段';
+}
+
+.code-title[data-lang='txt']:empty::after,
+.code-title[data-lang='text']:empty::after {
+  content: '純文字片段';
+}
+
+.code-title[data-lang='sh']:empty::after {
+  content: 'Shell 程式碼片段';
+}
+
+.code-title[data-lang='bash']:empty::after {
+  content: 'Bash 程式碼片段';
+}
+
+.code-title[data-lang='yml']:empty::after,
+.code-title[data-lang='yaml']:empty::after {
+  content: 'YAML 程式碼片段';
+}
+
+.code-title[data-lang='sql']:empty::after {
+  content: 'SQL 程式碼片段';
+}
+
+.code-title[data-lang='php']:empty::after {
+  content: 'PHP 程式碼片段';
+}
+
+.code-title[data-lang='py']:empty::after,
+.code-title[data-lang='python']:empty::after {
+  content: 'Python 程式碼片段';
+}
+
+.code-title[data-lang='java']:empty::after {
+  content: 'Java 程式碼片段';
+}
+
+.code-title[data-lang='cs']:empty::after,
+.code-title[data-lang='csharp']:empty::after {
+  content: 'C# 程式碼片段';
+}
+
+.code-title[data-lang='go']:empty::after {
+  content: 'Go 程式碼片段';
+}
+
+.code-title[data-lang='rs']:empty::after,
+.code-title[data-lang='rust']:empty::after {
+  content: 'Rust 程式碼片段';
+}
+
+.code-title[data-lang='dockerfile']:empty::after {
+  content: 'Dockerfile 程式碼片段';
+}
+
+.code-title[data-lang='nginx']:empty::after {
+  content: 'Nginx 程式碼片段';
+}
+
+.code-title[data-lang='env']:empty::after,
+.code-title[data-lang='dotenv']:empty::after {
+  content: '.env 程式碼片段';
+}
+
+.code-title[data-lang='gitignore']:empty::after {
+  content: '.gitignore 程式碼片段';
+}
+
+.code-title[data-lang='ini']:empty::after {
+  content: '.ini 程式碼片段';
+}
+
+.code-title[data-lang='toml']:empty::after {
+  content: '.toml 程式碼片段';
+}
+
+.code-title[data-lang='conf']:empty::after {
+  content: '.conf 程式碼片段';
+}
+
+.code-title[data-lang='makefile']:empty::after {
+  content: 'Makefile 程式碼片段';
+}
+
+/* ----- 操作區（複製按鈕） ----- */
 details.code-collapse.code-wrap.not-prose>.code-actions {
   position: absolute;
   top: 0;
@@ -139,31 +359,24 @@ details.code-collapse.code-wrap.not-prose>.code-actions {
 
   padding: 0 0.75rem;
 
-  /* 視覺上和 header 同一條 */
   border-bottom: 1px solid var(--code-border);
 }
 
-/* 若未來 .code-actions 也會出現在其他地方，保留 base */
+/* 共用 actions 樣式（避免未來重用時炸掉） */
 .code-actions {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-/* 你原本這條其實多餘：預設就是 inline-flex
-details.code-collapse:not([open]) > .code-actions { display: inline-flex; }
-*/
-
-/* ----- copy button ----- */
+/* ----- 複製按鈕 ----- */
 .copy-btn {
   font-size: 0.8rem;
   line-height: 1;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
-
   background: rgba(55, 65, 81, 0.25);
   color: rgba(229, 231, 235, 1);
-
   cursor: pointer;
   transition: background 0.1s linear;
 }
@@ -177,7 +390,7 @@ details.code-collapse:not([open]) > .code-actions { display: inline-flex; }
   cursor: default;
 }
 
-/* ----- content ----- */
+/* ----- 程式碼內容 ----- */
 details.code-collapse>figure {
   margin: 0;
   padding-top: 0;
@@ -188,19 +401,21 @@ details.code-collapse pre {
   padding: var(--code-pad);
   overflow-x: auto;
   line-height: 1.6;
+  background: transparent;
+  /* 由外層 details 提供背景 */
 }
 
-/* highlight line */
+/* 高亮行 */
 [data-highlighted-line] {
   display: block;
-  background: rgba(255, 255, 255, 0.06);
-  border-left: 3px solid rgba(255, 255, 255, 0.35);
+  background: var(--code-highlight-bg);
+  border-left: 3px solid var(--code-highlight-border);
 
   padding-left: 0.75rem;
   margin-left: -0.75rem;
 }
 
-/* line numbers */
+/* 行號 */
 [data-line] {
   display: block;
 }
@@ -218,7 +433,7 @@ code[data-line-numbers]>[data-line]::before {
   text-align: right;
 
   user-select: none;
-  opacity: 0.4;
+  opacity: 0.65;
   color: var(--code-line-number-color);
 
   padding-right: 1rem;
@@ -226,36 +441,99 @@ code[data-line-numbers]>[data-line]::before {
   border-right: 2px solid var(--code-border);
 }
 
-/* 你原本的 translateX(3px) 很像在「硬推」對齊，
-   先保留但寫清楚用途：微調視覺對齊 */
+/* 原本的 translateX 是用來微調行號視覺對齊 */
 code[data-line-numbers]>[data-line]:not([data-highlighted-line])::before {
   transform: translateX(3px);
 }
 
-/* ----- collapse icon (display only) ----- */
+/* ----- 收合圖示（純顯示用） ----- */
 details.code-collapse>summary .collapse-icon {
   margin-left: auto;
-  display: inline-flex;
-  align-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-block;
   pointer-events: none;
-}
 
-.collapse-icon svg {
+  background-image: var(--collapse-icon);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
   transition: transform 0.2s ease;
-  color: rgba(229, 231, 235, 1);
+  opacity: 0.8;
 }
 
-details.code-collapse[open] .collapse-icon svg {
+details.code-collapse[open] .collapse-icon {
   transform: rotate(180deg);
 }
 
 /* =========================================================
-  Typography (prose)
+  程式碼區塊 scrollbar：永遠深色（跟主題無關）
+========================================================= */
+details.code-collapse pre {
+  /* Firefox */
+  scrollbar-color: rgba(148, 163, 184, 0.55) rgba(42, 42, 42, 0.9);
+  scrollbar-width: thin;
+}
+
+/* Chrome、Edge、Safari */
+details.code-collapse pre::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+details.code-collapse pre::-webkit-scrollbar-track {
+  background: rgba(42, 42, 42, 0.9);
+}
+
+details.code-collapse pre::-webkit-scrollbar-thumb {
+  background-color: rgba(42, 42, 42, 0.55);
+  border-radius: 999px;
+  border: 2px solid rgba(42, 42, 42, 0.9);
+}
+
+details.code-collapse pre::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(42, 42, 42, 0.75);
+}
+
+/* =========================================================
+  Typography（Markdown / prose）主題同步
+========================================================= */
+
+/* .prose {
+  --tw-prose-body: hsl(var(--foreground));
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-lead: hsl(var(--foreground));
+  --tw-prose-links: hsl(var(--primary));
+  --tw-prose-bold: hsl(var(--foreground));
+
+  --tw-prose-counters: hsl(var(--muted-foreground));
+  --tw-prose-bullets: hsl(var(--muted-foreground));
+
+  --tw-prose-hr: hsl(var(--border));
+
+  --tw-prose-quotes: hsl(var(--foreground));
+  --tw-prose-quote-borders: hsl(var(--border));
+
+  --tw-prose-captions: hsl(var(--muted-foreground));
+
+  --tw-prose-code: hsl(var(--code));
+  --tw-prose-pre-code: hsl(var(--foreground));
+  --tw-prose-pre-bg: transparent;
+
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+} */
+
+
+/* =========================================================
+  文章排版（Typography / prose）
 ========================================================= */
 .prose {
   max-width: var(--prose-max);
   @apply mx-auto;
-  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui, sans-serif;
+  font-family: var(--font-inter), var(--font-noto-sans-tc), system-ui,
+    sans-serif;
 }
 
 .prose img {
@@ -263,7 +541,12 @@ details.code-collapse[open] .collapse-icon svg {
 }
 
 .prose a {
-  @apply text-blue-600 hover:text-blue-800 transition-colors;
+  @apply transition-colors;
+  /* color: hsl(var(--primary)); */
+}
+
+.prose a:hover {
+  opacity: 0.85;
 }
 
 .prose h1,
@@ -272,6 +555,32 @@ details.code-collapse[open] .collapse-icon svg {
 .prose h4 {
   @apply scroll-mt-20;
   text-wrap: balance;
+  position: relative;
+}
+
+.prose h1::before,
+.prose h2::before,
+.prose h3::before,
+.prose h4::before {
+  content: '#';
+  color: hsl(var(--muted-foreground));
+  position: absolute;
+  left: -0.5rem;
+  transform: translateX(-100%);
+  user-select: none;
+  opacity: 0.5;
+}
+
+@media (width < 64rem) {
+  .prose h1::before,
+  .prose h2::before,
+  .prose h3::before,
+  .prose h4::before {
+    position: unset;
+    margin-right: 0.5rem;
+    color: hsl(var(--muted-foreground));
+    opacity: 0.5;
+  }
 }
 
 .prose h1 {

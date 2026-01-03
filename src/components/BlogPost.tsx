@@ -39,15 +39,22 @@ const BlogPost: React.FC<{
 
   if (!post) {
     return (
-      <div className="container px-4 py-8 mx-auto text-center">
-        Error: Post data is missing
+      <div className="container px-4 py-10 mx-auto text-center text-muted-foreground">
+        發生錯誤：文章資料不見了（不是你眼花）
       </div>
     );
   }
 
   const renderHTMLContent = () => {
     if (!post.htmlContent) {
-      return <div className="text-red-500">Error: HTML content is missing</div>;
+      return (
+        <div className="p-4 border rounded-lg border-border bg-card text-card-foreground">
+          <p className="font-semibold">發生錯誤：HTML 內容遺失</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            可能是文章編譯或讀取流程出問題。
+          </p>
+        </div>
+      );
     }
 
     return (
@@ -59,7 +66,8 @@ const BlogPost: React.FC<{
   };
 
   return (
-    <div className="font-sans leading-normal tracking-normal bg-gray-100">
+    <div className="min-h-screen font-sans leading-normal tracking-normal bg-background text-foreground">
+      {/* ===== Cover ===== */}
       <div className="relative w-full h-64 pt-16 md:h-96">
         {post.coverImage ? (
           <ClientSideImage
@@ -68,96 +76,129 @@ const BlogPost: React.FC<{
             fill
             sizes="100vw"
             style={{ objectFit: 'cover' }}
-            className="rounded-b-lg shadow-lg"
+            className="rounded-b-lg shadow-sm"
           />
         ) : (
-          <div className="flex items-center justify-center w-full h-full bg-gray-300">
-            <span className="text-gray-600">No cover image available</span>
+          <div className="flex items-center justify-center w-full h-full bg-muted">
+            <span className="text-muted-foreground">沒有封面圖</span>
           </div>
         )}
       </div>
 
+      {/* ===== Content ===== */}
       <div className="container max-w-4xl px-4 py-8 mx-auto">
-        <ErrorBoundary fallback={<div>Error loading post meta</div>}>
-          <div className="flex flex-col mb-8 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center mb-4 space-x-4 md:mb-0">
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 mb-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              文章資訊載入失敗
+            </div>
+          }
+        >
+          <div className="flex flex-col gap-4 mb-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-4">
               {post.authorImage ? (
                 <ClientSideImage
                   src={post.authorImage}
                   alt={`Profile picture of ${post.author}`}
                   width={64}
                   height={64}
-                  className="mr-4 rounded-full"
+                  className="border rounded-full border-border"
                 />
               ) : (
-                <div className="flex items-center justify-center w-12 h-12 bg-gray-300 rounded-full">
-                  <span className="text-gray-600">?</span>
+                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-muted text-muted-foreground">
+                  ?
                 </div>
               )}
+
               <div>
                 {post.author && (
-                  <p className="font-semibold text-gray-800">{post.author}</p>
+                  <p className="font-semibold text-foreground">{post.author}</p>
                 )}
                 {post.date && (
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     {formatDate(post.date)}
                   </p>
                 )}
               </div>
             </div>
+
             {post.readingTime && (
-              <p className="text-sm text-gray-600">{post.readingTime}</p>
+              <p className="text-sm text-muted-foreground">{post.readingTime}</p>
             )}
           </div>
         </ErrorBoundary>
 
-        <ErrorBoundary fallback={<div>Error loading post content</div>}>
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              文章內容載入失敗
+            </div>
+          }
+        >
           {renderHTMLContent()}
         </ErrorBoundary>
 
-        <ErrorBoundary fallback={<div>Error loading tags</div>}>
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 mt-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              標籤載入失敗
+            </div>
+          }
+        >
           {post.tags && post.tags.length > 0 && (
-            <div className="mt-8">
-              <h3 className="mb-2 text-xl font-semibold">Tags:</h3>
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 text-sm text-gray-700 bg-gray-200 rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 mt-8">
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 text-sm border rounded-full border-border bg-muted text-foreground/90"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           )}
         </ErrorBoundary>
 
-        <ErrorBoundary fallback={<div>Error loading social share</div>}>
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 mt-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              分享工具載入失敗
+            </div>
+          }
+        >
           <SocialShare title={post.title || 'Untitled Post'} />
         </ErrorBoundary>
 
-        <ErrorBoundary fallback={<div>Error loading author bio</div>}>
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 mt-12 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              作者資訊載入失敗
+            </div>
+          }
+        >
           {post.author && (
-            <div className="p-6 mt-12 bg-white rounded-lg shadow-md">
-              <div className="flex items-center mb-4">
+            <div className="p-6 mt-12 border shadow-sm rounded-xl border-border bg-card text-card-foreground">
+              <div className="flex items-center gap-4 mb-4">
                 {post.authorImage ? (
                   <ClientSideImage
                     src={post.authorImage}
                     alt={post.author}
                     width={64}
                     height={64}
-                    className="mr-4 rounded-full"
+                    className="border rounded-full border-border"
                   />
                 ) : (
-                  <div className="flex items-center justify-center w-16 h-16 mr-4 bg-gray-300 rounded-full">
-                    <span className="text-gray-600">?</span>
+                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-muted text-muted-foreground">
+                    ?
                   </div>
                 )}
+
                 <div>
-                  <h3 className="text-xl font-semibold">{post.author}</h3>
+                  <h3 className="text-xl font-semibold text-foreground">
+                    {post.author}
+                  </h3>
                   {post.authorBio && (
-                    <p className="text-gray-600">{post.authorBio}</p>
+                    <p className="text-muted-foreground">{post.authorBio}</p>
                   )}
                 </div>
               </div>
@@ -165,7 +206,13 @@ const BlogPost: React.FC<{
           )}
         </ErrorBoundary>
 
-        <ErrorBoundary fallback={<div>Error loading related posts</div>}>
+        <ErrorBoundary
+          fallback={
+            <div className="p-4 mt-10 text-sm border rounded-lg border-border bg-card text-muted-foreground">
+              相關文章載入失敗
+            </div>
+          }
+        >
           {relatedPosts && relatedPosts.length > 0 && (
             <RelatedPosts posts={relatedPosts} />
           )}
@@ -173,40 +220,6 @@ const BlogPost: React.FC<{
       </div>
 
       <Comment />
-
-      <footer className="py-12 mt-16 text-white bg-gray-800">
-        <div className="container px-4 mx-auto text-center">
-          <p className="text-gray-400">
-            Built with NextJS GitHub Markdown Blog
-          </p>
-          <div className="flex justify-center mt-4 space-x-4">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white"
-            >
-              <RiGithubFill size={24} />
-            </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white"
-            >
-              <RiTwitterXFill size={24} />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white"
-            >
-              <RiLinkedinBoxFill size={24} />
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

@@ -1,7 +1,10 @@
+// tailwind.config.ts
+
 import type { Config } from 'tailwindcss';
 import typography from '@tailwindcss/typography';
 
 const config: Config = {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,44 +12,88 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+
+        card: 'hsl(var(--card))',
+        'card-foreground': 'hsl(var(--card-foreground))',
+
+        muted: 'hsl(var(--muted))',
+        'muted-foreground': 'hsl(var(--muted-foreground))',
+
+        border: 'hsl(var(--border))',
+        ring: 'hsl(var(--ring))',
+
+        primary: 'hsl(var(--primary))',
+        'primary-foreground': 'hsl(var(--primary-foreground))',
+        brand: {
+          50: '#edf8fc',
+          100: '#c7e3f0',
+          200: '#98c9e3',
+          300: '#6daed6',
+          400: '#4793c9',
+          500: '#2478bd',
+          600: '#155896',
+          700: '#0a3b70',
+          800: '#03234a',
+          900: '#010f24',
+        },
+        btn: {
+          DEFAULT: 'hsl(var(--btn-bg))',
+          foreground: 'hsl(var(--btn-fg))',
+          hover: 'hsl(var(--btn-bg-hover))',
+        },
+        stt: {
+          DEFAULT: 'hsl(var(--stt-bg))',
+          foreground: 'hsl(var(--stt-fg))',
+          hover: 'hsl(var(--stt-bg-hover))',
+        },
+        links: {
+          DEFAULT: 'hsl(var(--link))',
+          hover: 'hsl(var(--link-hover))',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'var(--font-noto-sans-tc)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-fira-code)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+
       typography: {
         DEFAULT: {
           css: {
             maxWidth: '75ch',
-            color: 'hsl(var(--foreground))',
+            '--tw-prose-body': 'hsl(var(--foreground))',
+            '--tw-prose-headings': 'hsl(var(--foreground))',
+            '--tw-prose-lead': 'hsl(var(--foreground))',
+            '--tw-prose-links': 'hsl(var(--link))',
+            '--tw-prose-bold': 'hsl(var(--foreground))',
+            '--tw-prose-counters': 'hsl(var(--muted-foreground))',
+            '--tw-prose-bullets': 'hsl(var(--muted-foreground))',
+            '--tw-prose-hr': 'hsl(var(--border))',
+            '--tw-prose-quotes': 'hsl(var(--foreground))',
+            '--tw-prose-quote-borders': 'hsl(var(--border))',
+            '--tw-prose-captions': 'hsl(var(--muted-foreground))',
+            '--tw-prose-code': 'hsl(var(--code))',
+            '--tw-prose-pre-code': 'hsl(var(--foreground))',
+            '--tw-prose-pre-bg': 'transparent',
+            '--tw-prose-th-borders': 'hsl(var(--border))',
+            '--tw-prose-td-borders': 'hsl(var(--border))',
             a: {
-              color: 'hsl(var(--primary))',
               textDecoration: 'none',
+              color: 'var(--tw-prose-links)',
               '&:hover': { textDecoration: 'underline' },
             },
-            h1: { color: 'hsl(var(--foreground))', fontWeight: '700' },
-            h2: { color: 'hsl(var(--foreground))', fontWeight: '700' },
-            h3: { color: 'hsl(var(--foreground))', fontWeight: '700' },
-            h4: { color: 'hsl(var(--foreground))', fontWeight: '700' },
-            code: { color: 'hsl(var(--primary))' },
+            h1: { fontWeight: '800' },
+            h2: { fontWeight: '800' },
+            h3: { fontWeight: '700' },
+            h4: { fontWeight: '700' },
             'code::before': { content: '""' },
             'code::after': { content: '""' },
             'blockquote p:first-of-type::before': { content: 'none' },
             'blockquote p:last-of-type::after': { content: 'none' },
           },
         },
-      },
-      colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-        },
-      },
-      fontFamily: {
-        sans: ['Inter var', 'sans-serif'],
       },
     },
   },

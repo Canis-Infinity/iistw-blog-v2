@@ -1,3 +1,5 @@
+// src\lib\plugins\rehype-code-wrap-inherit-pre-bg.ts
+
 import { visit } from 'unist-util-visit';
 import type { Plugin } from 'unified';
 import type { Root, Properties } from 'hast';

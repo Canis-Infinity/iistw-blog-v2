@@ -1,3 +1,5 @@
+// src\lib\plugins\rehype-medium-zoom.ts
+
 import { visitParents } from 'unist-util-visit-parents';
 import type { Plugin } from 'unified';
 import type { Root } from 'hast';
@@ -11,7 +13,7 @@ import {
 } from '../markdown/hast-utils';
 
 /**
- * ✅ MediumZoom 適配：
+ * MediumZoom 適配：
  * - 為文章內圖片自動加上 .zoomable + data-zoomable
  * - 避開：pre/code、.code-wrap、a 裡的 img（避免衝突）
  */

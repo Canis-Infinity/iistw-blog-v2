@@ -1,4 +1,4 @@
-// src\lib\rehype-code-collapse.ts
+// src\lib\plugins\rehype-code-collapse.ts
 
 import { visit } from 'unist-util-visit';
 import type { Plugin } from 'unified';

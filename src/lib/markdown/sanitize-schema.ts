@@ -1,3 +1,5 @@
+// src\lib\markdown\sanitize-schema.ts
+
 import { defaultSchema } from 'rehype-sanitize';
 import type { Schema } from 'hast-util-sanitize';
 
@@ -81,6 +83,7 @@ export const sanitizeSchema: Schema = {
       ...(defaultSchema.attributes?.div ?? []),
       'className',
       'style',
+      'data-lang',
       'data-*',
     ],
     button: [
