@@ -2,8 +2,8 @@
 
 export const siteConfig = {
   url: 'https://blog.iistw.com',
-  title: '部落格｜Infinity 資訊',
-  description: '這是我的部落格，我會不定期在這裡分享自己的學習歷程、見聞等等',
+  title: 'Canis.dev',
+  description: '這裡是 Canis.dev，一個用來記錄前端開發、系統實作與設計思考的地方，順便保存那些反覆除錯後才學會的事。',
   manifestUrl: 'https://blog.iistw.com/manifest.json',
   authorName: '張永昌',
   twitterHandle: '@iistw22788',

@@ -1,4 +1,4 @@
-// src/app/blog/BlogPageClient.tsx
+// src\app\BlogPageClient.tsx
 
 'use client';
 
@@ -25,21 +25,17 @@ export default function BlogPageClient({ posts }: Props) {
       >
         {/* Hero */}
         <div
-          className="relative w-full bg-linear-to-b from-primary/90 to-primary/60"
-          style={{
-            height: '60vh',
-            maxHeight: '460px',
-          }}
+          className="relative w-full bg-linear-to-b from-primary/90 to-primary/60 h-[55vh] md:h-[55vh] max-h-[460px] px-16"
         >
           <div
-            className="container relative z-10 max-w-4xl pt-16 mx-auto text-center break-normal md:pt-32"
+            className="container relative z-10 max-w-4xl pt-32 mx-auto text-center break-normal"
           >
             <h1 className="mb-4 text-3xl font-extrabold text-primary-foreground md:text-5xl">
-              Blog
+              Canis.dev
             </h1>
 
-            <p className="text-xl text-primary-foreground/80 md:text-2xl">
-              Thoughts, stories and ideas
+            <p className="text-xl text-primary-foreground/80">
+              這裡是 Canis.dev，一個用來記錄前端開發、系統實作與設計思考的地方，順便保存那些反覆除錯後才學會的事。
             </p>
           </div>
         </div>
@@ -51,7 +47,6 @@ export default function BlogPageClient({ posts }: Props) {
           >
             <BlogList posts={posts} />
           </div>
-          {/* <BlogList posts={posts} /> */}
         </div>
       </main>
     </ErrorBoundary>

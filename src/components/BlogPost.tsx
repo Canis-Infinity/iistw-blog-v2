@@ -7,11 +7,6 @@ import { usePathname } from 'next/navigation';
 import mediumZoom from 'medium-zoom';
 import { formatDate } from '@/utils/dateFormatter';
 import { BlogPostProps } from '@/lib/getBlogPosts';
-import {
-  RiGithubFill,
-  RiTwitterXFill,
-  RiLinkedinBoxFill,
-} from 'react-icons/ri';
 import RelatedPosts from './RelatedPosts';
 import ErrorBoundary from './ErrorBoundary';
 import SocialShare from './SocialShare';

@@ -8,6 +8,7 @@ import ClientSideImage from '@/components/ClientSideImage';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { BlogPostProps } from '@/lib/getBlogPosts';
 import { formatDate } from '@/utils/dateFormatter';
+import { motion } from 'framer-motion';
 
 const BlogList: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
   const [featured, ...rest] = posts;
@@ -45,7 +46,13 @@ export default BlogList;
 
 const FeaturedPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
   <ErrorBoundary fallback={<div>Error loading featured post</div>}>
-    <div className="mb-8 overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
+      className="mb-8 overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm"
+    >
       <Link
         href={`/blog/${post.slug}`}
         className="flex flex-col no-underline md:flex-row hover:no-underline"
@@ -73,7 +80,7 @@ const FeaturedPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
               {post.title}
             </h2>
 
-            <p className="px-6 mb-5 font-serif text-base text-[hsl(var(--muted-foreground))]">
+            <p className="px-6 mb-5 font-serif text-base text-[hsl(var(--muted-foreground))] line-clamp-4">
               {post.excerpt}
             </p>
           </div>
@@ -103,7 +110,7 @@ const FeaturedPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
           </div>
         </div>
       </Link>
-    </div>
+    </motion.div>
   </ErrorBoundary>
 );
 
@@ -114,7 +121,14 @@ const FeaturedPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
 const RegularPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
   <ErrorBoundary fallback={<div>Error loading post</div>}>
     <Link href={`/blog/${post.slug}`} className="block no-underline group">
-      <div className="flex flex-col overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm transition hover:shadow-md md:flex-row">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="flex flex-col overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm hover:shadow-md md:flex-row"
+      >
         {/* Thumbnail */}
         <div className="w-full shrink-0 md:w-80">
           <ClientSideImage
@@ -164,7 +178,7 @@ const RegularPost: React.FC<{ post: BlogPostProps }> = ({ post }) => (
             </time>
           </div>
         </div>
-      </div>
+      </motion.div>
     </Link>
   </ErrorBoundary>
 );
