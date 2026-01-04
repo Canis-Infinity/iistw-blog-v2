@@ -1,14 +1,35 @@
-// src\app\BlogPageClient.tsx
-
 'use client';
 
 import React from 'react';
 import BlogList from '@/components/BlogList/index';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import type { BlogPostProps } from '@/lib/getBlogPosts';
+import { motion, type Variants } from 'framer-motion';
 
 type Props = {
   posts: BlogPostProps[];
+};
+
+/* Hero 動畫 */
+const heroContainer: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const heroItem: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.3,
+      ease: [0.16, 1, 0.3, 1], // TS 友善版 easeOut
+    },
+  },
 };
 
 export default function BlogPageClient({ posts }: Props) {
@@ -23,16 +44,25 @@ export default function BlogPageClient({ posts }: Props) {
       <main className="min-h-screen font-sans leading-normal tracking-normal bg-background text-foreground">
         {/* Hero */}
         <div className="relative w-full bg-banner text-banner-foreground">
-          <div className="container relative z-10 max-w-5xl px-8 py-16 mx-auto text-center break-normal md:px-16">
-            <h1 className="mb-8 font-mono text-3xl font-extrabold md:text-5xl text-balance">
+          <motion.div
+            variants={heroContainer}
+            initial="hidden"
+            animate="show"
+            className="container relative z-10 max-w-5xl px-8 py-16 mx-auto text-center break-normal md:px-16"
+          >
+            <motion.h1
+              variants={heroItem}
+              className="mb-8 font-mono text-3xl font-extrabold md:text-5xl text-balance"
+            >
               Canis.dev
-            </h1>
+            </motion.h1>
 
-            <p className="text-xl text-balance">
+            <motion.p variants={heroItem} className="text-xl text-balance">
               這裡是 <span className="font-mono">Canis.dev</span>
-              ，一個用來記錄前端開發、系統實作與設計思考的地方，順便保存那些反覆除錯後才學會的事。
-            </p>
-          </div>
+              ，一個用來記錄前端開發、系統實作與設計思考的地方，
+              順便保存那些反覆除錯後才學會的事。
+            </motion.p>
+          </motion.div>
         </div>
 
         {/* Content */}

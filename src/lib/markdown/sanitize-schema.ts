@@ -21,7 +21,6 @@ export const sanitizeSchema: Schema = {
   ),
   attributes: {
     ...defaultSchema.attributes,
-
     details: [
       ...(defaultSchema.attributes?.details ?? []),
       'className',
@@ -36,20 +35,6 @@ export const sanitizeSchema: Schema = {
       'data-*',
       'aria-label',
     ],
-
-    figure: [
-      ...(defaultSchema.attributes?.figure ?? []),
-      'className',
-      'data-rehype-pretty-code-figure',
-      'data-*',
-    ],
-    figcaption: [
-      ...(defaultSchema.attributes?.figcaption ?? []),
-      'className',
-      'data-rehype-pretty-code-title',
-      'data-*',
-    ],
-
     pre: [
       ...(defaultSchema.attributes?.pre ?? []),
       'className',
@@ -69,7 +54,6 @@ export const sanitizeSchema: Schema = {
       'data-line-numbers-max-digits',
       'data-*',
     ],
-
     span: [
       ...(defaultSchema.attributes?.span ?? []),
       'className',
@@ -78,7 +62,6 @@ export const sanitizeSchema: Schema = {
       'data-highlighted-line',
       'data-*',
     ],
-
     div: [
       ...(defaultSchema.attributes?.div ?? []),
       'className',
@@ -94,9 +77,19 @@ export const sanitizeSchema: Schema = {
       'aria-label',
       'data-*',
     ],
-
     a: [...(defaultSchema.attributes?.a ?? []), 'href', 'target', 'rel'],
-
+    figure: [
+      ...(defaultSchema.attributes?.figure ?? []),
+      'className',
+      'data-rehype-pretty-code-figure',
+      'data-*',
+    ],
+    figcaption: [
+      ...(defaultSchema.attributes?.figcaption ?? []),
+      'className',
+      'data-rehype-pretty-code-title',
+      'data-*',
+    ],
     img: [
       ...(defaultSchema.attributes?.img ?? []),
       'className',
@@ -112,6 +105,84 @@ export const sanitizeSchema: Schema = {
       'fetchPriority',
       'decoding',
       'data-*',
+    ],
+    table: [
+      ...(defaultSchema.attributes?.table ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+    ],
+    thead: [
+      ...(defaultSchema.attributes?.thead ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+    ],
+    tbody: [
+      ...(defaultSchema.attributes?.tbody ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+    ],
+    tfoot: [
+      ...(defaultSchema.attributes?.tfoot ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+    ],
+    tr: [
+      ...(defaultSchema.attributes?.tr ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+    ],
+    th: [
+      ...(defaultSchema.attributes?.th ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+      'colspan',
+      'rowspan',
+      'scope',
+      'abbr',
+      'headers',
+      'align',
+      'valign',
+    ],
+    td: [
+      ...(defaultSchema.attributes?.td ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+      'colspan',
+      'rowspan',
+      'headers',
+      'align',
+      'valign',
+    ],
+    colgroup: [
+      ...(defaultSchema.attributes?.colgroup ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+      'span',
+    ],
+    col: [
+      ...(defaultSchema.attributes?.col ?? []),
+      'className',
+      'class',
+      'style',
+      'data-*',
+      'span',
+      'width',
     ],
   },
 };

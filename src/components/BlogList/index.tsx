@@ -1,5 +1,3 @@
-// src\components\BlogList.tsx
-
 'use client';
 
 import React from 'react';
@@ -7,6 +5,30 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { BlogPostProps } from '@/lib/getBlogPosts';
 import FeaturedPost from '@/components/BlogList/FeaturedPost';
 import RegularPost from '@/components/BlogList/RegularPost';
+import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+
+const containerVariants: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
 
 const BlogList: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
   const [featured, ...rest] = posts;
@@ -19,17 +41,27 @@ const BlogList: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
             No posts found
           </div>
         ) : (
-          <>
-            {/* Featured */}
-            {featured && <FeaturedPost post={featured} />}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+          >
+            {/* Featured（也加入排序） */}
+            {featured && (
+              <motion.div variants={itemVariants}>
+                <FeaturedPost post={featured} />
+              </motion.div>
+            )}
 
             {/* List */}
             <div className="space-y-6">
               {rest.map((post) => (
-                <RegularPost key={post.slug} post={post} />
+                <motion.div key={post.slug} variants={itemVariants}>
+                  <RegularPost post={post} />
+                </motion.div>
               ))}
             </div>
-          </>
+          </motion.div>
         )}
       </div>
     </ErrorBoundary>

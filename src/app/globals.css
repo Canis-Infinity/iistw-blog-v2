@@ -59,13 +59,13 @@
   /* 淺色主題 */
   :where(.light, [data-theme='light']) {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 20%;
 
     --banner: 0 0% 90%;
-    --banner-foreground: 222.2 84% 4.9%;
+    --banner-foreground: 0 0% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 20%;
 
     --muted: 0 0% 96.1%;
     --muted-foreground: 0 0% 26%;
@@ -80,10 +80,10 @@
     --link-hover: 209 75% 25%;
 
     --btn-bg: 0 0% 100%;
-    --btn-fg: 222.2 84% 4.9%;
+    --btn-fg: 0 0% 20%;
     --btn-bg-hover: 0 0% 85%;
     --stt-bg: 0 0% 100%;
-    --stt-fg: 222.2 84% 4.9%;
+    --stt-fg: 0 0% 20%;
     --stt-bg-hover: 0 0% 85%;
   }
 
@@ -554,19 +554,6 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
     sans-serif;
 }
 
-.prose img {
-  @apply rounded-lg shadow-lg;
-}
-
-.prose a {
-  @apply transition-colors;
-  /* color: hsl(var(--primary)); */
-}
-
-.prose a:hover {
-  opacity: 0.85;
-}
-
 .prose h1,
 .prose h2,
 .prose h3,
@@ -606,6 +593,23 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
   font-weight: 800;
 }
 
+.prose img {
+  @apply rounded-lg shadow-lg;
+}
+
 .prose img.zoomable {
   cursor: zoom-in;
+}
+
+.prose a {
+  @apply transition-colors;
+}
+
+.prose a:hover {
+  opacity: 0.85;
+}
+
+.prose th,
+.prose td {
+  min-width: 6ch;
 }
