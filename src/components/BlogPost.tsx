@@ -54,7 +54,7 @@ const BlogPost: React.FC<{
 
     return (
       <div
-        className="prose lg:prose-xl"
+        className="prose md:prose-xl"
         dangerouslySetInnerHTML={{ __html: post.htmlContent }}
       />
     );
@@ -81,7 +81,7 @@ const BlogPost: React.FC<{
       </div>
 
       {/* ===== Content ===== */}
-      <div className="container max-w-4xl px-4 py-8 mx-auto">
+      <div className="container max-w-5xl px-4 py-8 mx-auto">
         <ErrorBoundary
           fallback={
             <div className="p-4 mb-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">

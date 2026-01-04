@@ -28,7 +28,7 @@ export default function BlogPageClient({ posts }: Props) {
           className="relative w-full bg-linear-to-b from-primary/90 to-primary/60 h-[55vh] md:h-[55vh] max-h-[460px] px-16"
         >
           <div
-            className="container relative z-10 max-w-4xl pt-32 mx-auto text-center break-normal"
+            className="container relative z-10 max-w-5xl pt-32 mx-auto text-center break-normal"
           >
             <h1 className="mb-4 text-3xl font-extrabold text-primary-foreground md:text-5xl">
               Canis.dev
@@ -41,7 +41,7 @@ export default function BlogPageClient({ posts }: Props) {
         </div>
 
         {/* Content */}
-        <div className="container relative z-20 max-w-4xl px-4 mx-auto -mt-32 md:px-0">
+        <div className="container relative z-20 max-w-5xl px-4 mx-auto -mt-32 md:px-0">
           <div
             className="p-8 border rounded-lg shadow-sm border-border bg-card text-card-foreground"
           >

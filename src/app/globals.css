@@ -38,7 +38,7 @@
     --code-highlight-border: rgba(255, 255, 255, 0.35);
 
     --code-line-number-width: 3rem;
-    --prose-max: 75ch;
+    --prose-max: 80ch;
 
     --btn-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --stt-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);

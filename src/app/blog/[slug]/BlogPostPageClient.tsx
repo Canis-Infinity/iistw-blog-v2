@@ -29,7 +29,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           </p>
           <Link
             href="/blog"
-            className="inline-block mt-4 text-blue-500 hover:underline"
+            className="inline-block mt-4 text-primary hover:underline"
           >
             Return to Blog
           </Link>
