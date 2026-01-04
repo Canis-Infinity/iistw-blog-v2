@@ -2,7 +2,7 @@
 
 import React from 'react';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import { BlogPostProps } from '@/lib/getBlogPosts';
+import { BlogPostListItem } from '@/lib/getBlogPosts';
 import FeaturedPost from '@/components/BlogList/FeaturedPost';
 import RegularPost from '@/components/BlogList/RegularPost';
 import { motion } from 'framer-motion';
@@ -30,7 +30,7 @@ const itemVariants: Variants = {
   },
 };
 
-const BlogList: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
+const BlogList: React.FC<{ posts: BlogPostListItem[] }> = ({ posts }) => {
   const [featured, ...rest] = posts;
 
   return (

@@ -3,10 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import ClientSideImage from '@/components/ClientSideImage';
-import { BlogPostProps } from '@/lib/getBlogPosts';
+import { BlogPostListItem } from '@/lib/getBlogPosts';
 import ErrorBoundary from '@/components/ErrorBoundary';
 
-const RelatedPosts: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
+const RelatedPosts: React.FC<{ posts: BlogPostListItem[] }> = ({ posts }) => {
   return (
     <ErrorBoundary
       fallback={

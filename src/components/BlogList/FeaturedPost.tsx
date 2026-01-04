@@ -4,11 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import ClientSideImage from '@/components/ClientSideImage';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import { BlogPostProps } from '@/lib/getBlogPosts';
+import { BlogPostListItem } from '@/lib/getBlogPosts';
 import { formatDate } from '@/utils/dateFormatter';
 import { motion } from 'framer-motion';
 
-const FeaturedPost: React.FC<{ post: BlogPostProps }> = ({ post }) => {
+const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
   return (
     <ErrorBoundary fallback={<div>Error loading featured post</div>}>
       <motion.div

@@ -3,11 +3,11 @@
 import React from 'react';
 import BlogList from '@/components/BlogList/index';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import type { BlogPostProps } from '@/lib/getBlogPosts';
+import type { BlogPostListItem } from '@/lib/getBlogPosts';
 import { motion, type Variants } from 'framer-motion';
 
 type Props = {
-  posts: BlogPostProps[];
+  posts: BlogPostListItem[];
 };
 
 /* Hero 動畫 */
