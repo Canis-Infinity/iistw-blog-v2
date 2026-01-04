@@ -1,10 +1,10 @@
-// src\components\RelatedPosts.tsx
+// src\components\BlogPost\RelatedPosts.tsx
 
 import React from 'react';
 import Link from 'next/link';
-import ClientSideImage from './ClientSideImage';
+import ClientSideImage from '@/components/ClientSideImage';
 import { BlogPostProps } from '@/lib/getBlogPosts';
-import ErrorBoundary from './ErrorBoundary';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 const RelatedPosts: React.FC<{ posts: BlogPostProps[] }> = ({ posts }) => {
   return (

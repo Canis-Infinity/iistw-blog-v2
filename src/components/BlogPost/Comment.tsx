@@ -1,4 +1,4 @@
-// src\components\Comment.tsx
+// src\components\BlogPost\Comment.tsx
 
 import Giscus from '@giscus/react';
 import { useTheme } from 'next-themes';

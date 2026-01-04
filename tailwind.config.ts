@@ -19,6 +19,9 @@ const config: Config = {
         card: 'hsl(var(--card))',
         'card-foreground': 'hsl(var(--card-foreground))',
 
+        banner: 'hsl(var(--banner))',
+        'banner-foreground': 'hsl(var(--banner-foreground))',
+
         muted: 'hsl(var(--muted))',
         'muted-foreground': 'hsl(var(--muted-foreground))',
 

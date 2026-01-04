@@ -4,7 +4,7 @@
 
 import Link from 'next/link';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import BlogPost from '@/components/BlogPost';
+import BlogPost from '@/components/BlogPost/index';
 import type { BlogPostProps } from '@/lib/getBlogPosts';
 import { useCodeCopy } from '@/hooks/useCodeCopy';
 import { useCodeCollapse } from '@/hooks/useCodeCollapse';

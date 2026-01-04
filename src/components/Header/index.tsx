@@ -12,7 +12,7 @@ import PreviuosPage from '@/components/PreviuosPage';
 const Header: React.FC = () => {
   return (
     <header
-      className="fixed top-0 z-50 w-full border-b shadow-sm bg-background text-foreground border-border"
+      className="sticky top-0 z-50 w-full border-b shadow-sm bg-background text-foreground border-border"
     >
       <ScrollProgressBar />
       <nav className="container flex items-center justify-between max-w-5xl px-4 py-2 mx-auto">

@@ -25,7 +25,7 @@ export default function RootLayout({
     >
       <body className={`${fontVars}`}>
         <ClientLayout>
-          <NextTopLoader />
+          <NextTopLoader color="#155896" height={4} />
           {children}
         </ClientLayout>
       </body>

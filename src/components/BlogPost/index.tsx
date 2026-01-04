@@ -1,4 +1,4 @@
-// src\components\BlogPost.tsx
+// src\components\BlogPost\index.tsx
 
 'use client';
 
@@ -7,11 +7,11 @@ import { usePathname } from 'next/navigation';
 import mediumZoom from 'medium-zoom';
 import { formatDate } from '@/utils/dateFormatter';
 import { BlogPostProps } from '@/lib/getBlogPosts';
-import RelatedPosts from './RelatedPosts';
-import ErrorBoundary from './ErrorBoundary';
-import SocialShare from './SocialShare';
-import ClientSideImage from './ClientSideImage';
-import Comment from './Comment';
+import RelatedPosts from '@/components/BlogPost/RelatedPosts';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import SocialShare from '@/components/BlogPost/SocialShare';
+import ClientSideImage from '@/components/ClientSideImage';
+import Comment from '@/components/BlogPost/Comment';
 
 const BlogPost: React.FC<{
   post: BlogPostProps;
