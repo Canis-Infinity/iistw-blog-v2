@@ -5,6 +5,7 @@ import BlogList from '@/components/BlogList/index';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import type { BlogPostListItem } from '@/lib/getBlogPosts';
 import { motion, type Variants } from 'framer-motion';
+import { PiTerminalBold } from 'react-icons/pi';
 
 type Props = {
   posts: BlogPostListItem[];
@@ -27,7 +28,7 @@ const heroItem: Variants = {
     y: 0,
     transition: {
       duration: 0.3,
-      ease: [0.16, 1, 0.3, 1], // TS 友善版 easeOut
+      ease: [0.16, 1, 0.3, 1],
     },
   },
 };
@@ -52,9 +53,13 @@ export default function BlogPageClient({ posts }: Props) {
           >
             <motion.h1
               variants={heroItem}
-              className="mb-8 font-mono text-3xl font-extrabold md:text-5xl text-balance"
+              className="relative inline-flex gap-1 mb-8 font-mono text-3xl font-extrabold md:text-5xl text-balance"
             >
-              Canis.dev
+              <PiTerminalBold className="shrink-0" />
+              <span className="inline-flex items-baseline">
+                Canis.dev
+                <span className="ml-1.5 inline-block w-[5px] h-[0.75em] bg-[hsl(var(--foreground))] align-baseline caret-blink" />
+              </span>
             </motion.h1>
 
             <motion.p variants={heroItem} className="text-xl text-balance">

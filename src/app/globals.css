@@ -54,6 +54,9 @@
 
     --btn-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --stt-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    --badge: 209 75% 34%;
+    --badge-foreground: 0 0% 100%;
   }
 
   /* 淺色主題 */
@@ -577,6 +580,7 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
 }
 
 @media (width < 64rem) {
+
   .prose h1::before,
   .prose h2::before,
   .prose h3::before,
@@ -612,4 +616,27 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
 .prose th,
 .prose td {
   min-width: 6ch;
+}
+
+@keyframes caret {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret 1s steps(1) infinite;
+}
+
+.prose iframe {
+  border-radius: 0.75rem;
+  margin-top: 1.2em;
+  margin-bottom: 1.2em;
 }

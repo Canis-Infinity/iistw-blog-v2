@@ -1,7 +1,7 @@
 // src\app\blog\page.tsx
 
 import type { Metadata } from 'next';
-import { getBlogPosts, type BlogPostProps } from '@/lib/getBlogPosts';
+import { getBlogPostList, type BlogPostListItem } from '@/lib/getBlogPosts';
 import BlogPageClient from '@/app/BlogPageClient';
 
 export const metadata: Metadata = {
@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  let posts: BlogPostProps[];
+  let posts: BlogPostListItem[];
 
   try {
-    posts = await getBlogPosts();
+    posts = await getBlogPostList();
   } catch (error) {
-    console.error('Error in BlogPage (getBlogPosts):', error);
+    console.error('Error in BlogPage (getBlogPost):', error);
     return (
       <div className="py-10 text-center">
         An error occurred while loading the blog page. Please try again later.

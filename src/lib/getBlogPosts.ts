@@ -1,4 +1,4 @@
-// src\lib\getBlogPosts.ts
+// src\lib\getBlogPost.ts
 
 import matter from 'gray-matter';
 import { markdownToHtmlWithHeadings } from './markdown';
@@ -27,7 +27,6 @@ export interface BlogPostListItem {
   author: string;
   authorImage: string;
   authorBio: string;
-  readingTime: string;
 }
 
 /** ✅ 內文用：比列表多 content、htmlContent、headings */
@@ -35,6 +34,7 @@ export interface BlogPostProps extends BlogPostListItem {
   content: string;
   htmlContent: string;
   headings: HeadingItem[];
+  readingTime: string;
 }
 
 interface BlogFrontMatter {
@@ -134,7 +134,6 @@ async function buildPostFromFile(
       author: fm.author,
       authorImage: fm.authorImage,
       authorBio: fm.authorBio,
-      readingTime: `約 ${Math.ceil(readingTime(markdown).minutes)} 分鐘`,
     };
 
     if (mode === 'list') return base;
@@ -143,6 +142,7 @@ async function buildPostFromFile(
 
     const full: BlogPostProps = {
       ...base,
+      readingTime: `約 ${Math.ceil(readingTime(markdown).minutes)} 分鐘`,
       content: markdown,
       htmlContent: html,
       headings,
@@ -160,7 +160,7 @@ function sortByDateDesc<T extends { date: string }>(posts: T[]) {
 }
 
 /** ✅ 取得部落格文章內容（完整） */
-export async function getBlogPosts(): Promise<BlogPostProps[]> {
+export async function getBlogPost(): Promise<BlogPostProps[]> {
   console.log('Fetching full blog posts from GitHub...');
 
   try {
@@ -176,13 +176,13 @@ export async function getBlogPosts(): Promise<BlogPostProps[]> {
     const validPosts = posts.filter((p): p is BlogPostProps => p !== null) as BlogPostProps[];
     return sortByDateDesc(validPosts);
   } catch (error) {
-    console.error('Error in getBlogPosts:', error);
+    console.error('Error in getBlogPost:', error);
     throw error;
   }
 }
 
 /** ✅ 取得部落格文章列表（不含 content/htmlContent/headings） */
-export async function getBlogPostsList(): Promise<BlogPostListItem[]> {
+export async function getBlogPostList(): Promise<BlogPostListItem[]> {
   console.log('Fetching blog posts list from GitHub...');
 
   try {
@@ -201,7 +201,7 @@ export async function getBlogPostsList(): Promise<BlogPostListItem[]> {
 
     return sortByDateDesc(validPosts);
   } catch (error) {
-    console.error('Error in getBlogPostsList:', error);
+    console.error('Error in getBlogPostList:', error);
     throw error;
   }
 }

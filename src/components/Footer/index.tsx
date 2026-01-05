@@ -27,11 +27,10 @@ const Footer: FC = () => {
     <footer className="border-t border-border bg-card text-card-foreground">
       <div className="container px-4 py-12 mx-auto text-center">
         <p className="text-muted-foreground">
-          Copyright © 2024{' '}
+          © 2026{' '}
           <a href="https://iistw.com/" className="text-links hover:text-links-hover hover:underline" target="_blank">
             Infinity 資訊
           </a>
-          . All rights reserved.
         </p>
         <div className="flex justify-center gap-4 mt-4">
           <a

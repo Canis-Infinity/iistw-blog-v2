@@ -6,8 +6,10 @@ import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import rehypeSanitize from 'rehype-sanitize';
+import rehypeRaw from 'rehype-raw';
 
 import { rehypePipeline, type HeadingItem } from '@/configs/markdownConfig';
+import { rehypeAllowIframes } from '@/lib/plugins/rehype-allow-iframe-origins';
 
 /* =========================================================
   型別：帶 TOC 的結果
@@ -56,6 +58,38 @@ const readHeadingsFromVFileData = (data: unknown): HeadingItem[] => {
 };
 
 /* =========================================================
+  只允許的 iframe 網站（你自己加）
+========================================================= */
+
+const ALLOW_IFRAME_RULES = [
+  /* =========================
+    CodePen
+    https://codepen.io/{user}/embed/{id}
+  ========================= */
+  /^https:\/\/codepen\.io\/[^/]+\/embed\/[^/?#]+/,
+
+  /* =========================
+    CodeSandbox
+    https://codesandbox.io/embed/{id}
+  ========================= */
+  /^https:\/\/codesandbox\.io\/embed\/[^/?#]+/,
+
+  /* =========================
+    StackBlitz
+    https://stackblitz.com/edit/{project}
+    https://stackblitz.com/run/{project}
+  ========================= */
+  /^https:\/\/stackblitz\.com\/(edit|run)\/[^/?#]+/,
+
+  /* =========================
+    YouTube
+    https://www.youtube.com/embed/{videoId}
+  ========================= */
+  /^https:\/\/www\.youtube\.com\/embed\/[a-zA-Z0-9_-]+/,
+] as const;
+
+
+/* =========================================================
   建立 remark/rehype processor（抽成一個函式避免重複）
 ========================================================= */
 
@@ -67,7 +101,8 @@ const createProcessor = () => {
       allowDangerousHtml: true,
       clobber: [],
       clobberPrefix: '',
-    });
+    })
+    .use(rehypeRaw);
 
   for (const step of rehypePipeline) {
     switch (step.kind) {
@@ -88,6 +123,8 @@ const createProcessor = () => {
         break;
     }
   }
+
+  processor.use(rehypeAllowIframes([...ALLOW_IFRAME_RULES]));
 
   processor.use(rehypeStringify, { allowDangerousHtml: true });
   return processor;

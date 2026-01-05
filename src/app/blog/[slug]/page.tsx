@@ -3,14 +3,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getBlogPosts, type BlogPostProps } from '@/lib/getBlogPosts';
+import { getBlogPost, type BlogPostProps } from '@/lib/getBlogPosts';
 import BlogPostPageClient from './BlogPostPageClient';
 
 type ParamsPromise = Promise<{ slug: string }>;
 
 export async function generateStaticParams() {
   try {
-    const posts = await getBlogPosts();
+    const posts = await getBlogPost();
     return posts.map((post) => ({ slug: post.slug }));
   } catch (error) {
     console.error('Error generating static params:', error);
@@ -26,7 +26,7 @@ export async function generateMetadata({
   try {
     const { slug } = await params;
 
-    const posts = await getBlogPosts();
+    const posts = await getBlogPost();
     const post = posts.find((p) => p.slug === slug);
 
     if (!post) {
@@ -84,9 +84,9 @@ export default async function BlogPostPage({
   let posts: BlogPostProps[];
 
   try {
-    posts = await getBlogPosts();
+    posts = await getBlogPost();
   } catch (error) {
-    console.error('Error in BlogPostPage (getBlogPosts):', error);
+    console.error('Error in BlogPostPage (getBlogPost):', error);
     return (
       <div className="container px-4 py-8 mx-auto text-center">
         <h1 className="mb-4 text-2xl font-bold">Error Loading Blog Post</h1>

@@ -28,10 +28,7 @@ const ScrollToTopButton: React.FC = () => {
         fixed bottom-5 right-5 z-50
         inline-flex items-center justify-center
         size-12 rounded-full
-        bg-[hsl(var(--stt-bg))]
-        text-[hsl(var(--stt-fg))]
-        hover:bg-[hsl(var(--stt-bg-hover))]
-        shadow-(--stt-shadow)
+        bg-stt text-stt-foreground hover:bg-stt-hover shadow-(--stt-shadow)
         transition-colors
         focus-visible:outline-none
         focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]

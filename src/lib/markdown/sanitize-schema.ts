@@ -17,6 +17,7 @@ export const sanitizeSchema: Schema = {
       'figcaption',
       'details',
       'summary',
+      'iframe',
     ])
   ),
   attributes: {
@@ -184,5 +185,26 @@ export const sanitizeSchema: Schema = {
       'span',
       'width',
     ],
+    iframe: [
+      'src',
+      'title',
+      'width',
+      'height',
+      'loading',
+      'style',
+      'className',
+      'allow',
+      'allowfullscreen',
+      'referrerpolicy',
+      'sandbox',
+      'frameborder',
+      'scrolling',
+      'data-*',
+    ],
+  },
+  protocols: {
+    ...defaultSchema.protocols,
+    src: [...(defaultSchema.protocols?.src ?? []), 'https'],
+    href: [...(defaultSchema.protocols?.href ?? []), 'https'],
   },
 };

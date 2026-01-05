@@ -56,10 +56,25 @@ const config: Config = {
           DEFAULT: 'hsl(var(--link))',
           hover: 'hsl(var(--link-hover))',
         },
+        badge: {
+          DEFAULT: 'hsl(var(--badge))',
+          foreground: 'hsl(var(--badge-foreground))',
+        },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'var(--font-noto-sans-tc)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-fira-code)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: [
+          'var(--font-inter)',
+          'var(--font-noto-sans-tc)',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: [
+          'var(--font-fira-code)',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'monospace',
+        ],
       },
 
       typography: {

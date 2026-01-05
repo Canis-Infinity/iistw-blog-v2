@@ -13,7 +13,6 @@ const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
     <ErrorBoundary fallback={<div>Error loading post</div>}>
       <Link href={`/blog/${post.slug}`} className="block no-underline group">
         <motion.div
-          // ❌ 不要 initial/animate（交給 BlogList 的 stagger）
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.99 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
@@ -32,11 +31,16 @@ const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
 
           {/* Content */}
           <div className="flex flex-col flex-1 p-6">
-            {/* Category + ReadingTime */}
-            <p className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
+            {/* Category + date */}
+            <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
               <span>{post.category.toUpperCase()}</span>
-              <span>{post.readingTime}</span>
-            </p>
+              <time
+                className="text-xs text-[hsl(var(--muted-foreground))] md:text-sm"
+                dateTime={post.date}
+              >
+                {formatDate(post.date)}
+              </time>
+            </div>
 
             <h3 className="my-2 text-lg font-bold leading-snug transition group-hover:underline md:text-xl">
               {post.title}
@@ -60,13 +64,6 @@ const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
                   {post.author}
                 </span>
               </div>
-
-              <time
-                className="text-xs text-[hsl(var(--muted-foreground))] md:text-sm"
-                dateTime={post.date}
-              >
-                {formatDate(post.date)}
-              </time>
             </div>
           </div>
         </motion.div>
