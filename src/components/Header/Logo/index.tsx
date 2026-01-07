@@ -22,7 +22,7 @@ const Logo: FC = () => {
   return (
     <Link
       href="/"
-      className="hidden font-mono text-2xl font-bold leading-none select-none lg:block"
+      className="font-mono text-2xl font-bold leading-none select-none"
     >
       Canis.dev
     </Link>

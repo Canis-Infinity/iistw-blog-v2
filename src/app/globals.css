@@ -160,7 +160,7 @@
 
 @layer components {
   kbd {
-    @apply inline-flex items-center gap-1 rounded-sm border bg-kbd-bg text-kbd-text border-kbd-border px-1.5 py-1.5 text-[0.75em] font-mono font-medium leading-none;
+    @apply inline-flex items-center gap-1 rounded-sm border bg-kbd-bg text-kbd-text border-kbd-border px-1.5 py-1.5 text-[0.75em] font-mono font-medium leading-none whitespace-nowrap;
   }
 
   .caret-blink {
