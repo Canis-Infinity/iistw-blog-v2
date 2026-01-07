@@ -1,4 +1,4 @@
-// src\lib\getBlogPost.ts
+// src\lib\getBlogPosts.ts
 
 import matter from 'gray-matter';
 import { markdownToHtmlWithHeadings } from './markdown';
@@ -49,13 +49,10 @@ interface BlogFrontMatter {
   authorBio?: string;
 }
 
-
 function buildGitHubHeaders(): HeadersInit {
   const headers: HeadersInit = {
     Accept: 'application/vnd.github.v3+json',
     'User-Agent': 'NextJS-Blog',
-    'Cache-Control': 'no-cache',
-    'If-None-Match': '',
   };
 
   if (process.env.GITHUB_TOKEN) {
@@ -65,8 +62,14 @@ function buildGitHubHeaders(): HeadersInit {
   return headers;
 }
 
+/** ✅ 你可以調整 revalidate 秒數：例如 10 分鐘=600、1 小時=3600 */
+const REVALIDATE_SECONDS = 60 * 30;
+
 async function fetchMarkdownFileList(headers: HeadersInit): Promise<GitHubContentItem[]> {
-  const response = await fetch(GITHUB_API, { headers });
+  const response = await fetch(GITHUB_API, {
+    headers,
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
 
   if (!response.ok) {
     throw new Error(
@@ -102,7 +105,10 @@ function normalizeFrontMatter(data: BlogFrontMatter, fileName: string) {
 }
 
 async function fetchMarkdownText(path: string, name: string, headers: HeadersInit) {
-  const contentResponse = await fetch(`${GITHUB_RAW}/${path}`, { headers });
+  const contentResponse = await fetch(`${GITHUB_RAW}/${path}`, {
+    headers,
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
 
   if (!contentResponse.ok) {
     throw new Error(`Failed to fetch content for ${name}: ${contentResponse.status}`);
@@ -161,19 +167,15 @@ function sortByDateDesc<T extends { date: string }>(posts: T[]) {
 
 /** ✅ 取得部落格文章內容（完整） */
 export async function getBlogPost(): Promise<BlogPostProps[]> {
-  console.log('Fetching full blog posts from GitHub...');
-
   try {
     const headers = buildGitHubHeaders();
     const mdFiles = await fetchMarkdownFileList(headers);
-
-    console.log(`Found ${mdFiles.length} Markdown files`);
 
     const posts = await Promise.all(
       mdFiles.map((file) => buildPostFromFile(file, headers, 'full'))
     );
 
-    const validPosts = posts.filter((p): p is BlogPostProps => p !== null) as BlogPostProps[];
+    const validPosts = posts.filter((p): p is BlogPostProps => p !== null);
     return sortByDateDesc(validPosts);
   } catch (error) {
     console.error('Error in getBlogPost:', error);
@@ -183,25 +185,60 @@ export async function getBlogPost(): Promise<BlogPostProps[]> {
 
 /** ✅ 取得部落格文章列表（不含 content/htmlContent/headings） */
 export async function getBlogPostList(): Promise<BlogPostListItem[]> {
-  console.log('Fetching blog posts list from GitHub...');
-
   try {
     const headers = buildGitHubHeaders();
     const mdFiles = await fetchMarkdownFileList(headers);
-
-    console.log(`Found ${mdFiles.length} Markdown files`);
 
     const posts = await Promise.all(
       mdFiles.map((file) => buildPostFromFile(file, headers, 'list'))
     );
 
-    const validPosts = posts.filter(
-      (p): p is BlogPostListItem => p !== null
-    ) as BlogPostListItem[];
-
+    const validPosts = posts.filter((p): p is BlogPostListItem => p !== null);
     return sortByDateDesc(validPosts);
   } catch (error) {
     console.error('Error in getBlogPostList:', error);
     throw error;
   }
+}
+
+/* =========================================================
+  ✅ 搜尋 index（給 cmdk 用）
+========================================================= */
+
+export type BlogPostSearchItem = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  date: string;
+
+  searchableText: string;
+};
+
+function toSearchableText(p: BlogPostListItem): string {
+  return [
+    p.title,
+    p.excerpt,
+    p.category,
+    ...(p.tags ?? []),
+    p.slug,
+  ]
+    .join(' ')
+    .toLowerCase();
+}
+
+/** ✅ 給 cmdk 用的搜尋 index（建議 Header server 先抓好傳入） */
+export async function getBlogPostSearchIndex(): Promise<BlogPostSearchItem[]> {
+  const list = await getBlogPostList();
+
+  return list.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    category: p.category,
+    tags: p.tags ?? [],
+    date: p.date,
+    searchableText: toSearchableText(p),
+  }));
 }

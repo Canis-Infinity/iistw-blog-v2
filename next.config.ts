@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
         hostname: 'api.iistw.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.buymeacoffee.com',
+        pathname: '/**',
+      },
     ],
   },
 

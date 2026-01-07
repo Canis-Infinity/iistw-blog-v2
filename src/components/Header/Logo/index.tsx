@@ -4,6 +4,7 @@
 
 import type { FC } from 'react';
 import { useSyncExternalStore } from 'react';
+import Link from 'next/link';
 
 function useIsClient(): boolean {
   return useSyncExternalStore(
@@ -19,9 +20,12 @@ const Logo: FC = () => {
   if (!isClient) return null;
 
   return (
-    <span className="hidden font-mono text-2xl font-bold leading-none select-none lg:block">
+    <Link
+      href="/"
+      className="hidden font-mono text-2xl font-bold leading-none select-none lg:block"
+    >
       Canis.dev
-    </span>
+    </Link>
   );
 };
 

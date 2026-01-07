@@ -16,6 +16,10 @@ const config: Config = {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
 
+        'kbd-bg': 'hsl(var(--kbd-bg))',
+        'kbd-border': 'hsl(var(--kbd-border))',
+        'kbd-text': 'hsl(var(--kbd-text))',
+
         card: 'hsl(var(--card))',
         'card-foreground': 'hsl(var(--card-foreground))',
 
@@ -75,6 +79,7 @@ const config: Config = {
           'Menlo',
           'monospace',
         ],
+        cookie: ['var(--font-cookie)', 'system-ui', 'sans-serif'],
       },
 
       typography: {

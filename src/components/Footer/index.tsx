@@ -9,6 +9,7 @@ import {
   RiTwitterXFill,
   RiLinkedinBoxFill,
 } from 'react-icons/ri';
+import BuyMeACoffee from '@/components/BuyMeACoffee';
 
 function useIsClient(): boolean {
   return useSyncExternalStore(
@@ -26,9 +27,10 @@ const Footer: FC = () => {
   return (
     <footer className="border-t border-border bg-card text-card-foreground">
       <div className="container px-4 py-12 mx-auto text-center">
+        <BuyMeACoffee />
         <p className="text-muted-foreground">
           © 2026{' '}
-          <a href="https://iistw.com/" className="text-links hover:text-links-hover hover:underline" target="_blank">
+          <a href="https://iistw.com/" className="transition duration-150 text-links hover:text-links-hover hover:underline" target="_blank">
             Infinity 資訊
           </a>
         </p>

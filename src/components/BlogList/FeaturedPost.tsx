@@ -11,15 +11,15 @@ import { motion } from 'framer-motion';
 const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
   return (
     <ErrorBoundary fallback={<div>Error loading featured post</div>}>
-      <motion.div
-        whileHover={{ y: -4 }}
-        whileTap={{ scale: 0.99 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="mb-8 overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm hover:shadow-md"
+      <Link
+        href={`/blog/${post.slug}`}
+        className="block no-underline group"
       >
-        <Link
-          href={`/blog/${post.slug}`}
-          className="flex flex-col no-underline md:flex-row group"
+        <motion.div
+          whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.99 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="flex flex-col overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-sm hover:shadow-md md:flex-row"
         >
           {/* Image */}
           <div className="w-full overflow-hidden shrink-0 md:w-80">
@@ -36,10 +36,8 @@ const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
           <div className="flex flex-col flex-1 p-6">
             {/* Category + badge */}
             <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
-              <span>{post.category.toUpperCase()}</span>
-              <span
-                className="px-3 py-1 text-xs border rounded-full border-border bg-badge text-badge-foreground"
-              >
+              <span className="blog-category">{post.category.toUpperCase()}</span>
+              <span className="px-3 py-1 text-xs border rounded-full border-border bg-badge text-badge-foreground">
                 精選
               </span>
             </div>
@@ -74,8 +72,8 @@ const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
               </time>
             </div>
           </div>
-        </Link>
-      </motion.div>
+        </motion.div>
+      </Link>
     </ErrorBoundary>
   );
 };

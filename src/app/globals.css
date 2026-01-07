@@ -85,9 +85,14 @@
     --btn-bg: 0 0% 100%;
     --btn-fg: 0 0% 20%;
     --btn-bg-hover: 0 0% 85%;
+
     --stt-bg: 0 0% 100%;
     --stt-fg: 0 0% 20%;
     --stt-bg-hover: 0 0% 85%;
+
+    --kbd-bg: 0 0% 96%;
+    --kbd-border: 0 0% 80%;
+    --kbd-text: 0 0% 20%;
   }
 
   /* 深色主題 */
@@ -116,9 +121,14 @@
     --btn-bg: 0 0% 8%;
     --btn-fg: 0 0% 65%;
     --btn-bg-hover: 0 0% 15%;
+
     --stt-bg: 0 0% 8%;
     --stt-fg: 0 0% 65%;
     --stt-bg-hover: 0 0% 15%;
+
+    --kbd-bg: 0 0% 20%;
+    --kbd-border: 0 0% 35%;
+    --kbd-text: 0 0% 92%;
   }
 }
 
@@ -126,6 +136,42 @@
 .theme-surface {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
+}
+
+/* =========================================================
+  Components（可重用 UI 元件樣式）
+  - 非 utilities
+  - 非 base reset
+  - 用於 card / badge / label 等語意型 class
+========================================================= */
+
+@keyframes caret {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  kbd {
+    @apply inline-flex items-center gap-1 rounded-sm border bg-kbd-bg text-kbd-text border-kbd-border px-1.5 py-1.5 text-[0.75em] font-mono font-medium leading-none;
+  }
+
+  .caret-blink {
+    animation: caret 1s steps(1) infinite;
+  }
+
+  .blog-category::before {
+    content: '#';
+    display: inline-block;
+    opacity: 0.5;
+  }
 }
 
 /* =========================================================
@@ -616,23 +662,6 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
 .prose th,
 .prose td {
   min-width: 6ch;
-}
-
-@keyframes caret {
-
-  0%,
-  49% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.caret-blink {
-  animation: caret 1s steps(1) infinite;
 }
 
 .prose iframe {

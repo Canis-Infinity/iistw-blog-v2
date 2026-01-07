@@ -33,7 +33,7 @@ const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
           <div className="flex flex-col flex-1 p-6">
             {/* Category + date */}
             <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
-              <span>{post.category.toUpperCase()}</span>
+              <span className="blog-category">{post.category.toUpperCase()}</span>
               <time
                 className="text-xs text-[hsl(var(--muted-foreground))] md:text-sm"
                 dateTime={post.date}

@@ -49,7 +49,7 @@ export default function BlogPageClient({ posts }: Props) {
             variants={heroContainer}
             initial="hidden"
             animate="show"
-            className="container relative z-10 max-w-5xl px-8 py-16 mx-auto text-center break-normal md:px-16"
+            className="container relative z-10 max-w-4xl px-8 py-16 mx-auto text-center break-normal md:px-16"
           >
             <motion.h1
               variants={heroItem}
@@ -71,8 +71,8 @@ export default function BlogPageClient({ posts }: Props) {
         </div>
 
         {/* Content */}
-        <div className="container relative z-20 max-w-5xl mx-auto">
-          <div className="px-8 py-8 md:px-0">
+        <div className="container relative z-20 max-w-4xl mx-auto">
+          <div className="px-4 py-8">
             <BlogList posts={posts} />
           </div>
         </div>

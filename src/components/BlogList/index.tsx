@@ -48,13 +48,13 @@ const BlogList: React.FC<{ posts: BlogPostListItem[] }> = ({ posts }) => {
           >
             {/* Featured（也加入排序） */}
             {featured && (
-              <motion.div variants={itemVariants}>
+              <motion.div variants={itemVariants} className="grid gap-6 mb-6">
                 <FeaturedPost post={featured} />
               </motion.div>
             )}
 
             {/* List */}
-            <div className="space-y-6">
+            <div className="grid gap-6">
               {rest.map((post) => (
                 <motion.div key={post.slug} variants={itemVariants}>
                   <RegularPost post={post} />
