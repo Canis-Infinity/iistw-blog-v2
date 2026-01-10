@@ -3,7 +3,8 @@
 'use client';
 
 import * as React from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { useRouter } from 'nextjs-toploader/app';
 import { useTheme } from 'next-themes';
 import { Command } from 'cmdk';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -210,6 +211,10 @@ export default function CommandPalette({
 
         <Dialog.Content className="fixed left-1/2 top-[12vh] z-50 w-[min(680px,92vw)] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-card shadow-xl outline-none">
           <Dialog.Title className="sr-only">Command Palette</Dialog.Title>
+
+          <Dialog.Description className="sr-only">
+            輸入關鍵字搜尋文章，或用指令快速導航、切換主題與分享。
+          </Dialog.Description>
 
           <Command className="w-full">
             <Command.Input

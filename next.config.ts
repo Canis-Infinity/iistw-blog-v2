@@ -1,6 +1,7 @@
 // next.config.ts
 
 import type { NextConfig } from 'next';
+import withSerwist from '@serwist/next';
 
 const nextConfig: NextConfig = {
   images: {
@@ -63,4 +64,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 };
 
-export default nextConfig;
+// export default nextConfig;
+
+// ✅ PWA：產生 /sw.js（或你指定的路徑）
+export default withSerwist({
+  swSrc: 'src/sw.ts',
+  swDest: 'public/sw.js',
+  disable: process.env.NODE_ENV !== 'production',
+})(nextConfig);

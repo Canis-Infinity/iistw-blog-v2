@@ -24,8 +24,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className={`${fontVars}`}>
+        <NextTopLoader color="#155896" height={4} />
         <ClientLayout>
-          <NextTopLoader color="#155896" height={4} />
           {children}
         </ClientLayout>
       </body>
