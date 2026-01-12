@@ -12,6 +12,8 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/BlogPost/SocialShare';
 import ClientSideImage from '@/components/ClientSideImage';
 import Comment from '@/components/BlogPost/Comment';
+// import Subscribe from '@/components/Subscribe';
+import { RiErrorWarningLine } from 'react-icons/ri';
 
 const BlogPost: React.FC<{
   post: BlogPostProps;
@@ -84,8 +86,9 @@ const BlogPost: React.FC<{
       <div className="container max-w-4xl px-4 py-8 mx-auto">
         <ErrorBoundary
           fallback={
-            <div className="p-4 mb-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              文章資訊載入失敗
+            <div className="grid gap-4 py-10 place-items-center text-muted-foreground">
+              <RiErrorWarningLine className="text-4xl" />
+              <p>基本資料還在路上。</p>
             </div>
           }
         >
@@ -118,15 +121,18 @@ const BlogPost: React.FC<{
             </div>
 
             {post.readingTime && (
-              <p className="text-sm text-muted-foreground">{post.readingTime}</p>
+              <p className="text-sm text-muted-foreground">
+                {post.readingTime}
+              </p>
             )}
           </div>
         </ErrorBoundary>
 
         <ErrorBoundary
           fallback={
-            <div className="p-4 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              文章內容載入失敗
+            <div className="grid gap-4 py-10 place-items-center text-muted-foreground">
+              <RiErrorWarningLine className="text-4xl" />
+              <p>內容沒有消失，只是還沒到。</p>
             </div>
           }
         >
@@ -135,8 +141,8 @@ const BlogPost: React.FC<{
 
         <ErrorBoundary
           fallback={
-            <div className="p-4 mt-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              標籤載入失敗
+            <div className="flex justify-start items-center gap-2 rounded-xl bg-[hsl(var(--card))] px-5 py-3">
+              <RiErrorWarningLine />標籤目前沒對上。
             </div>
           }
         >
@@ -156,8 +162,8 @@ const BlogPost: React.FC<{
 
         <ErrorBoundary
           fallback={
-            <div className="p-4 mt-8 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              分享工具載入失敗
+            <div className="flex justify-start items-center gap-2 rounded-xl bg-[hsl(var(--card))] px-5 py-3">
+              <RiErrorWarningLine />分享功能暫時沒反應。
             </div>
           }
         >
@@ -166,8 +172,9 @@ const BlogPost: React.FC<{
 
         <ErrorBoundary
           fallback={
-            <div className="p-4 mt-12 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              作者資訊載入失敗
+            <div className="grid gap-4 py-10 border rounded-lg place-items-center text-muted-foreground border-border bg-card">
+              <RiErrorWarningLine className="text-4xl" />
+              <p>作者在，資料不在。</p>
             </div>
           }
         >
@@ -203,8 +210,9 @@ const BlogPost: React.FC<{
 
         <ErrorBoundary
           fallback={
-            <div className="p-4 mt-10 text-sm border rounded-lg border-border bg-card text-muted-foreground">
-              相關文章載入失敗
+            <div className="grid gap-4 py-10 place-items-center text-muted-foreground">
+              <RiErrorWarningLine className="text-4xl" />
+              <p>一定有相關的，但目前聯絡不到。</p>
             </div>
           }
         >
@@ -215,6 +223,8 @@ const BlogPost: React.FC<{
       </div>
 
       <Comment />
+
+      {/* <Subscribe /> */}
     </div>
   );
 };

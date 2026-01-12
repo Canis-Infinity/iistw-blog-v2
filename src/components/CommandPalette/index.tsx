@@ -335,7 +335,7 @@ export default function CommandPalette({
                   className="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer select-none rounded-xl aria-selected:bg-muted"
                 >
                   <RiSunLine />
-                  切到淺色
+                  切換到淺色
                   <span className="ml-auto text-xs text-muted-foreground">
                     {currentTheme === 'light' ? <RiCheckLine /> : ''}
                   </span>
@@ -347,7 +347,7 @@ export default function CommandPalette({
                   className="flex items-center gap-2 px-3 py-2 text-sm cursor-pointer select-none rounded-xl aria-selected:bg-muted"
                 >
                   <RiMoonLine />
-                  切到深色
+                  切換到深色
                   <span className="ml-auto text-xs text-muted-foreground">
                     {currentTheme === 'dark' ? <RiCheckLine /> : ''}
                   </span>
@@ -373,7 +373,7 @@ export default function CommandPalette({
                   <RiArrowLeftRightLine />
                   快速切換
                   <span className="ml-auto text-xs text-muted-foreground">
-                    {currentTheme === 'dark' ? '深色' : '淺色'}
+                    {currentTheme === 'dark' ? <RiSunLine /> : <RiMoonLine />}
                   </span>
                 </Command.Item>
               </Command.Group>

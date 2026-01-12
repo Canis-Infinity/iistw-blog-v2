@@ -62,7 +62,7 @@ export default function SocialShare({ title }: SocialShareProps) {
           key={name}
           type="button"
           onClick={() => onShare(getShareUrl)}
-          className="text-gray-600 transition-colors cursor-pointer hover:text-gray-900"
+          className="transition-colors cursor-pointer text-foreground hover:text-foreground/90"
           aria-label={`Share to ${name}`}
         >
           <Icon size={24} />

@@ -6,6 +6,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import type { BlogPostListItem } from '@/lib/getBlogPosts';
 import { motion, type Variants } from 'framer-motion';
 import { PiTerminalBold } from 'react-icons/pi';
+import { RiErrorWarningLine } from 'react-icons/ri';
 
 type Props = {
   posts: BlogPostListItem[];
@@ -37,8 +38,9 @@ export default function BlogPageClient({ posts }: Props) {
   return (
     <ErrorBoundary
       fallback={
-        <div className="py-10 text-center text-muted-foreground">
-          發生錯誤，請稍後再試
+        <div className="grid gap-4 py-10 place-items-center text-muted-foreground">
+          <RiErrorWarningLine className="text-4xl" />
+          <p>發生錯誤，請稍後再試</p>
         </div>
       }
     >

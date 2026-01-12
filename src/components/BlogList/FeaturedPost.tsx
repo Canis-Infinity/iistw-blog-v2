@@ -7,14 +7,19 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { BlogPostListItem } from '@/lib/getBlogPosts';
 import { formatDate } from '@/utils/dateFormatter';
 import { motion } from 'framer-motion';
+import { RiErrorWarningLine } from 'react-icons/ri';
 
 const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
   return (
-    <ErrorBoundary fallback={<div>Error loading featured post</div>}>
-      <Link
-        href={`/blog/${post.slug}`}
-        className="block no-underline group"
-      >
+    <ErrorBoundary
+      fallback={
+        <div className="flex justify-start items-center gap-2 rounded-xl bg-[hsl(var(--card))] px-5 py-3">
+          <RiErrorWarningLine />
+          精選區塊現在有點卡，我正在處理。
+        </div>
+      }
+    >
+      <Link href={`/blog/${post.slug}`} className="block no-underline group">
         <motion.div
           whileHover={{ y: -4 }}
           whileTap={{ scale: 0.99 }}
@@ -36,7 +41,9 @@ const FeaturedPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
           <div className="flex flex-col flex-1 p-6">
             {/* Category + badge */}
             <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
-              <span className="blog-category">{post.category.toUpperCase()}</span>
+              <span className="blog-category">
+                {post.category.toUpperCase()}
+              </span>
               <span className="px-3 py-1 text-xs border rounded-full border-border bg-badge text-badge-foreground">
                 精選
               </span>

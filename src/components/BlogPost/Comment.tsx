@@ -6,7 +6,8 @@ import { useTheme } from 'next-themes';
 import { giscusConfigs } from '@/configs/giscusConfigs';
 
 const Comment = () => {
-  const { theme } = useTheme();
+  const { theme, systemTheme } = useTheme();
+  const currentTheme = theme === 'system' ? systemTheme : theme;
 
   return (
     <div id="comment" className="max-w-4xl px-4 py-6 mx-auto">
@@ -19,7 +20,7 @@ const Comment = () => {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="top"
-        theme={theme === 'dark' ? 'dark' : 'light'}
+        theme={currentTheme === 'dark' ? 'dark' : 'light'}
         loading="lazy"
       />
     </div>

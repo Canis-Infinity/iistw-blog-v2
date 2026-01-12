@@ -7,10 +7,18 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { BlogPostListItem } from '@/lib/getBlogPosts';
 import { formatDate } from '@/utils/dateFormatter';
 import { motion } from 'framer-motion';
+import { RiErrorWarningLine } from 'react-icons/ri';
 
 const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
   return (
-    <ErrorBoundary fallback={<div>Error loading post</div>}>
+    <ErrorBoundary
+      fallback={
+        <div className="flex justify-start items-center gap-2 rounded-xl bg-[hsl(var(--card))] px-5 py-3">
+          <RiErrorWarningLine />
+          這區文章暫時失聯，正在努力聯繫中。
+        </div>
+      }
+    >
       <Link href={`/blog/${post.slug}`} className="block no-underline group">
         <motion.div
           whileHover={{ y: -2 }}
@@ -33,7 +41,9 @@ const RegularPost: React.FC<{ post: BlogPostListItem }> = ({ post }) => {
           <div className="flex flex-col flex-1 p-6">
             {/* Category + date */}
             <div className="flex items-center justify-between text-xs text-[hsl(var(--muted-foreground))] md:text-sm">
-              <span className="blog-category">{post.category.toUpperCase()}</span>
+              <span className="blog-category">
+                {post.category.toUpperCase()}
+              </span>
               <time
                 className="text-xs text-[hsl(var(--muted-foreground))] md:text-sm"
                 dateTime={post.date}
