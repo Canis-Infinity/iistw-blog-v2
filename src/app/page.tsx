@@ -17,7 +17,7 @@ export default async function Home() {
     console.error('Error in BlogPage (getBlogPost):', error);
     return (
       <div className="py-10 text-center">
-        An error occurred while loading the blog page. Please try again later.
+        載入頁面的時候發生了一些狀況，請稍後再試
       </div>
     );
   }
