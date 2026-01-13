@@ -40,7 +40,7 @@ export default function SearchBox({ className, clickEvent }: Props) {
             )}
             aria-label="Open command palette"
           >
-            <RiSearch2Line />
+            <RiSearch2Line className="shrink-0" />
             <span className="w-full md:min-w-[10ch] text-start">搜索</span>
             <kbd className="rounded-md border border-border bg-background/40 px-2 py-0.5 text-xs">
               Ctrl K

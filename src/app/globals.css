@@ -659,6 +659,10 @@ details.code-collapse pre::-webkit-scrollbar-thumb:hover {
   opacity: 0.85;
 }
 
+.prose li::marker {
+  color: hsl(var(--muted-foreground) / 0.5);
+}
+
 .prose th,
 .prose td {
   min-width: 6ch;

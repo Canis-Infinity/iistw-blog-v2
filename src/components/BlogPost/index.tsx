@@ -92,7 +92,7 @@ const BlogPost: React.FC<{
             </div>
           }
         >
-          <div className="flex flex-col gap-4 mb-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-4">
               {post.authorImage ? (
                 <ClientSideImage
