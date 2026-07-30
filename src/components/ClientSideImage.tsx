@@ -10,11 +10,15 @@ interface ClientSideImageProps extends ImageProps {
 }
 
 const ClientSideImage: React.FC<ClientSideImageProps> = (props) => {
-  const { onError, alt, ...rest } = props;
+  const { onError, alt, unoptimized, src, ...rest } = props;
+  const shouldSkipOptimizer =
+    typeof src === 'string' && /^https?:\/\//.test(src);
 
   return (
     <Image
       alt={alt}
+      src={src}
+      unoptimized={unoptimized ?? shouldSkipOptimizer}
       {...rest}
       onError={(e) => {
         if (onError) {
