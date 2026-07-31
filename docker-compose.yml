@@ -1,3 +1,5 @@
+version: "3.3"
+
 services:
   blog-v2:
     image: node:24-alpine
