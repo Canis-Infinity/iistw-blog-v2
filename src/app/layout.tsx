@@ -1,12 +1,13 @@
+import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 // src\app\layout.tsx
 
-import './globals.css';
-import NextTopLoader from 'nextjs-toploader';
-import ClientLayout from './client-layout';
+import "./globals.css";
+import NextTopLoader from "nextjs-toploader";
+import ClientLayout from "./client-layout";
 
-import { fontVars } from '@/configs/fontsConfig';
-import { metadata } from '@/configs/metadataConfig';
-import { viewport } from '@/configs/viewportConfig';
+import { fontVars } from "@/configs/fontsConfig";
+import { metadata } from "@/configs/metadataConfig";
+import { viewport } from "@/configs/viewportConfig";
 
 export { metadata, viewport };
 
@@ -24,10 +25,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className={`${fontVars}`}>
+        <ServiceWorkerRegistration />
         <NextTopLoader color="#155896" height={4} />
-        <ClientLayout>
-          {children}
-        </ClientLayout>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );
