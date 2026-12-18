@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+.env*
+.npmrc
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.old
+coverage
+test-results
+playwright-report
+Dockerfile
+docker-compose.yml
