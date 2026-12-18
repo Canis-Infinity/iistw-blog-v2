@@ -16,6 +16,7 @@ let CACHE: BlogPostSearchItem[] | null = null;
 
 const Header: React.FC = () => {
   const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState('');
 
   const [posts, setPosts] = React.useState<BlogPostSearchItem[]>(CACHE ?? []);
   const [isLoading, setIsLoading] = React.useState<boolean>(!CACHE);
@@ -45,10 +46,11 @@ const Header: React.FC = () => {
     }
   }, []);
 
-  // 打開時才載入（避免首頁就做多餘的事）
-  React.useEffect(() => {
-    if (open) void loadIndex();
-  }, [open, loadIndex]);
+  const handleOpenChange = React.useCallback((nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) void loadIndex();
+    else setQuery('');
+  }, [loadIndex]);
 
   // Ctrl+K / ⌘K
   React.useEffect(() => {
@@ -58,15 +60,15 @@ const Header: React.FC = () => {
 
       if (mod && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen((v) => !v);
+        handleOpenChange(!open);
       }
 
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') handleOpenChange(false);
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [open, handleOpenChange]);
 
   return (
     <>
@@ -76,14 +78,16 @@ const Header: React.FC = () => {
           <PreviuosPage />
           <Logo />
           <div className="flex items-center gap-2 ml-auto">
-            <SearchBox className="ml-1" clickEvent={setOpen} />
+            <SearchBox className="ml-1" clickEvent={handleOpenChange} />
             <ThemeToggle />
           </div>
         </nav>
       </header>
       <CommandPalette
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={handleOpenChange}
+        query={query}
+        onQueryChange={setQuery}
         posts={posts}
         isLoading={isLoading}
         error={error}

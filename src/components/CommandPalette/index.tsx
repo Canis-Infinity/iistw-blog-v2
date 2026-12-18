@@ -29,6 +29,8 @@ import { SiBuymeacoffee } from 'react-icons/si';
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  query: string;
+  onQueryChange: (query: string) => void;
   posts: BlogPostSearchItem[];
   isLoading?: boolean;
   error?: string | null;
@@ -109,6 +111,8 @@ const sharePlatforms: Array<{
 export default function CommandPalette({
   open,
   onOpenChange,
+  query,
+  onQueryChange,
   posts,
   isLoading = false,
   error = null,
@@ -120,12 +124,6 @@ export default function CommandPalette({
 
   const { theme, setTheme, systemTheme } = useTheme();
   const currentTheme = theme === 'system' ? systemTheme : theme;
-
-  const [query, setQuery] = React.useState('');
-
-  React.useEffect(() => {
-    if (!open) setQuery('');
-  }, [open]);
 
   const run = React.useCallback(
     (fn: () => void) => {
@@ -220,7 +218,7 @@ export default function CommandPalette({
             <Command.Input
               autoFocus
               value={query}
-              onValueChange={setQuery}
+              onValueChange={onQueryChange}
               placeholder="輸入指令 / 搜尋文章…"
               className="w-full px-4 py-3 text-sm bg-transparent border-b outline-none border-border"
             />

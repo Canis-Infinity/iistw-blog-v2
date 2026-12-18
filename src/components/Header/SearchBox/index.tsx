@@ -19,7 +19,7 @@ function useIsClient(): boolean {
 
 type Props = {
   className: string;
-  clickEvent: React.Dispatch<React.SetStateAction<boolean>>;
+  clickEvent: (open: boolean) => void;
 };
 
 export default function SearchBox({ className, clickEvent }: Props) {
